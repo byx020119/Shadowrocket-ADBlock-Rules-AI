@@ -1,0 +1,12 @@
+# All five service inputs are mandatory. Siri 3 inherits the Siri 2 base.
+[siri2]
+title = "Siri 2 · Apple Intelligence / PCC / ChatGPT 扩展"
+[siri3]
+title = "Siri 3 · Siri AI（含 Siri 2）"
+inherits = "siri2"
+[muse]
+title = "Meta Muse / Meta AI"
+[telegram]
+title = "Telegram 推送 / APNs"
+[claude]
+title = "Claude / Claude Code"

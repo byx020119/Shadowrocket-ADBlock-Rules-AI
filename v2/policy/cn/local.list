@@ -1,0 +1,10 @@
+# Reviewed infrastructure and product hosts. Do not add entire Apple/CDN families.
+DOMAIN,time.apple.com
+DOMAIN,time-ios.apple.com
+DOMAIN,captive.apple.com
+DOMAIN,dns.alidns.com
+DOMAIN,doh.pub
+DOMAIN-SUFFIX,cn
+# Retain explicit V1 App Store delivery exceptions, not all of apple.com.
+DOMAIN-SUFFIX,apps.apple.com
+DOMAIN-SUFFIX,itunes.apple.com

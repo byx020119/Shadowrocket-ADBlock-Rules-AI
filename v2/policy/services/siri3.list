@@ -1,0 +1,13 @@
+# Delta only. The compiler prepends the Siri 2 list.
+# Origin: lists/siri3.list @ 8d15e35. See RULES_SOURCES.md.
+DOMAIN,mask-api.fe2.apple-dns.net
+DOMAIN,seed.siri.apple.com
+DOMAIN,seed-sequoia.siri.apple.com
+DOMAIN,seed-swallow.siri.apple.com
+DOMAIN,api-siri-prod.apple.com
+DOMAIN-SUFFIX,siri.apple.com
+DOMAIN-SUFFIX,siri.com
+DOMAIN,probe.icloud.com
+DOMAIN,metrics.icloud.com
+DOMAIN,apple-carry-relay.cloudflare.com
+DOMAIN,apple-relay.akamaized.net

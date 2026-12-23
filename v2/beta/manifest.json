@@ -1,0 +1,84 @@
+{
+  "base_url": "https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/",
+  "channel": "beta",
+  "counts": {
+    "routing.conf": {
+      "DIRECT": 347,
+      "PROXY": 166
+    },
+    "single/claude.conf": {
+      "DIRECT": 347,
+      "PROXY": 91,
+      "REJECT": 270
+    },
+    "single/muse.conf": {
+      "DIRECT": 347,
+      "PROXY": 64,
+      "REJECT": 270
+    },
+    "single/siri2.conf": {
+      "DIRECT": 347,
+      "PROXY": 52,
+      "REJECT": 270
+    },
+    "single/siri3.conf": {
+      "DIRECT": 347,
+      "PROXY": 63,
+      "REJECT": 270
+    },
+    "single/telegram.conf": {
+      "DIRECT": 347,
+      "PROXY": 41,
+      "REJECT": 270
+    },
+    "standard.conf": {
+      "DIRECT": 347,
+      "PROXY": 166,
+      "REJECT": 270
+    }
+  },
+  "files": {
+    "NOTICE": "e5bb7e44b80dee955de60ea3ad99faa6a38835715efa0a4c63027dd5131f4b7f",
+    "licenses/awa.txt": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+    "licenses/felix.txt": "f9e00539c44942d94e3c6d20f0c90e63e810ea181b10f16a252c93e4ea5cefd7",
+    "licenses/v2fly.txt": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+    "lists/all.list": "10189dc584cf94511b76b59a704f1575a211a8b21fd895b8e2612dc5da9ec724",
+    "lists/claude.list": "ac160b6ea43470f682b1aaa8829c16b44a46d40cf6d3bc38b307d0f89806a803",
+    "lists/muse.list": "bec43832e7a9dd05970c7e12f2676f1d87e3c12bd3f93d1561b8157cdfde6f2c",
+    "lists/siri2.list": "98602620a9e34ce040dcce93d77b0d3767ce71acdb49ebf9fe65142667baa922",
+    "lists/siri3.list": "f9a47e9ab0b29d9d3a7be057feec0f0230e399c3d77a3f2510a6ff37ee4bdff4",
+    "lists/telegram.list": "7848e85447ea94c6bf494f9898715cbe8495b67fa45230a798915f16e55f4da6",
+    "routing.conf": "f44cf76ccd17207d28d0fdbbf2a51bdb9b71dfbfbe1cc3425173ddcbec6b86a1",
+    "single/claude.conf": "de2a0a162b8da06146dd1d4addca94b67ffb3be64c795c63b97856220fc6f6d1",
+    "single/muse.conf": "2ddf80608131fb9376b6f4115f09c0fdc2788e1546c1e17ccd151b3d14fa1813",
+    "single/siri2.conf": "9929998543ab81119f89bdafc636a3a394fe36130a3d4547df45f3806d89cc99",
+    "single/siri3.conf": "abda3d7a531654ce63a450610fcc350b32199166a31aeb439cdbfde27d3ec3eb",
+    "single/telegram.conf": "667b7058e8a47e8b7d139f3b423171add2490d261fa9d31ebd2ae17f530deae0",
+    "standard.conf": "51a9c5ce9a4ee8b1450778bd24c36b0e5c13253e3f2b96e91278fb791341761f"
+  },
+  "format": 1,
+  "policy_sha256": {
+    "policy/ads/approved.list": "0a0a8be825083d4a84409a4283fd93cf23e33fecd996fb3cf954acc74cd36de6",
+    "policy/cn/local.list": "4bcf162a4846ded445d0cc1c32d9e56989ca3cb4885d37bd97eb995ed46f5781",
+    "policy/cn/media.list": "3dda9c3abe9622127d2d31311908bea7aab3055b6a5badcee2fe9aa32fbf4297",
+    "policy/cn/products.toml": "1b2b64d8e8daa8af9838ef2f8444ba4de89a02fa5fb1024ec8bbeadfa5584c74",
+    "policy/general.toml": "a875680e3f5d90bfd6d423313d53a935c3985baca2cc817913f83dad8c867787",
+    "policy/local.list": "8b0ab44767a13e67eaa698c1a066832d465674fb6bdc98cc8eb039021bb41e80",
+    "policy/overseas.list": "fba7028cd7f6ec9c4157b982957ce8c5524ddb5d20c4e2d8404529ff139237fb",
+    "policy/profiles.toml": "b5d11d1e3d2d6057eee18afee504a68b48be079f40e3e826ded8763f7161062a",
+    "policy/services/claude.list": "11f2152a18f36515defae243e82c80ca49e552ccbda87337e5fc424f9f81f641",
+    "policy/services/muse.list": "649b12b529dcf647a8b9af2589a1a140fae63136b09684b2d1399fb07005c361",
+    "policy/services/siri2.list": "69907358b2ca8a9f40e464b7b204541a17a25ea0c24b782a1f23415601974567",
+    "policy/services/siri3.list": "577b852407d4414f8b47fc0bd0ee14921958fc5dc63076457aaa4095978b94ce",
+    "policy/services/telegram.list": "0e4537b6185c94df58c0db9c8f0bf86a804c7d0bb97a68a375a6af4139d472f8"
+  },
+  "services": {
+    "all": 135,
+    "claude": 60,
+    "muse": 33,
+    "siri2": 21,
+    "siri3": 32,
+    "telegram": 10
+  },
+  "sources_lock_sha256": "2c45a15b5c95169961d20471eb80108b6b9219d9eaf82077ee5c4afe26057e19"
+}

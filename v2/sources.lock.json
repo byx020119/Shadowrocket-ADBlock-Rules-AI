@@ -1,0 +1,122 @@
+{
+  "awa/only-ads.list": {
+    "commit": "b70d71b65b83e0c152641bb6bb4dcf5375e286b7",
+    "license": "GPL-3.0",
+    "local_sha256": "714b173245738e0451b956654bea7d95e1d06c90bcc58c8233de3e19f94603b0",
+    "path": "Filters/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list",
+    "repo": "TG-Twilight/AWAvenue-Ads-Rule",
+    "sha256": "714b173245738e0451b956654bea7d95e1d06c90bcc58c8233de3e19f94603b0"
+  },
+  "felix/selected.txt": {
+    "commit": "c931d4bc2e986e48a9dba125cbd14ebb8cd77473",
+    "license": "WTFPL-2.0",
+    "local_sha256": "8309c7a17bc258b1deb163b11e0a3c908337dd6bb05a29113a4cbe310a695ce6",
+    "path": "accelerated-domains.china.conf",
+    "repo": "felixonmars/dnsmasq-china-list",
+    "sha256": "2dff4aa4bd6a9d90de4d95bb2e741f1192917bc0222c119d60b0b9d7b27fdc74"
+  },
+  "v2fly/alibaba": {
+    "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
+    "license": "MIT",
+    "local_sha256": "aa9b99855ef5a7fc92d51d4429575656a2f84362a0fa8a2ad771f533539bccc9",
+    "path": "data/alibaba",
+    "repo": "v2fly/domain-list-community",
+    "sha256": "aa9b99855ef5a7fc92d51d4429575656a2f84362a0fa8a2ad771f533539bccc9"
+  },
+  "v2fly/aliyun": {
+    "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
+    "license": "MIT",
+    "local_sha256": "edcafcc6d9cd8d50a9c89e731d33dcce4e4c09b45fa15877124478d46e194d5b",
+    "path": "data/aliyun",
+    "repo": "v2fly/domain-list-community",
+    "sha256": "edcafcc6d9cd8d50a9c89e731d33dcce4e4c09b45fa15877124478d46e194d5b"
+  },
+  "v2fly/bilibili": {
+    "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
+    "license": "MIT",
+    "local_sha256": "dbe560654836a368cf5c36ed3962f5fe983f07d0f160aa8ca7e48f63cbec527b",
+    "path": "data/bilibili",
+    "repo": "v2fly/domain-list-community",
+    "sha256": "dbe560654836a368cf5c36ed3962f5fe983f07d0f160aa8ca7e48f63cbec527b"
+  },
+  "v2fly/bilibili-cdn": {
+    "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
+    "license": "MIT",
+    "local_sha256": "13f3606396902e6b405afb3c8741ef3a1b574845f366a9181645acb57e60565d",
+    "path": "data/bilibili-cdn",
+    "repo": "v2fly/domain-list-community",
+    "sha256": "13f3606396902e6b405afb3c8741ef3a1b574845f366a9181645acb57e60565d"
+  },
+  "v2fly/bilibili-game": {
+    "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
+    "license": "MIT",
+    "local_sha256": "938c52a281731fde2d74020d6d5dc4a69cae004a0bac53705fc5dac4a093dd0b",
+    "path": "data/bilibili-game",
+    "repo": "v2fly/domain-list-community",
+    "sha256": "938c52a281731fde2d74020d6d5dc4a69cae004a0bac53705fc5dac4a093dd0b"
+  },
+  "v2fly/bytedance": {
+    "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
+    "license": "MIT",
+    "local_sha256": "333067707eabbfe623d9060abc95479dfd322e38df6f6c2eb0128dfe49f6f7c3",
+    "path": "data/bytedance",
+    "repo": "v2fly/domain-list-community",
+    "sha256": "333067707eabbfe623d9060abc95479dfd322e38df6f6c2eb0128dfe49f6f7c3"
+  },
+  "v2fly/dewu": {
+    "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
+    "license": "MIT",
+    "local_sha256": "3bc576d8050c3a25405ec6ef301a04f79173c4c8fce134319a9119caa6f64a47",
+    "path": "data/dewu",
+    "repo": "v2fly/domain-list-community",
+    "sha256": "3bc576d8050c3a25405ec6ef301a04f79173c4c8fce134319a9119caa6f64a47"
+  },
+  "v2fly/douyin": {
+    "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
+    "license": "MIT",
+    "local_sha256": "4cc0f40fdf3b30314ce1739e24dc83ed1fe1df4eed7d43a44466b77a3bbd75db",
+    "path": "data/douyin",
+    "repo": "v2fly/domain-list-community",
+    "sha256": "4cc0f40fdf3b30314ce1739e24dc83ed1fe1df4eed7d43a44466b77a3bbd75db"
+  },
+  "v2fly/jd": {
+    "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
+    "license": "MIT",
+    "local_sha256": "03a48dfe95eb53ea210f3edf629b2f0f711c535177cc92f7fb4521b97e84aee3",
+    "path": "data/jd",
+    "repo": "v2fly/domain-list-community",
+    "sha256": "03a48dfe95eb53ea210f3edf629b2f0f711c535177cc92f7fb4521b97e84aee3"
+  },
+  "v2fly/meituan": {
+    "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
+    "license": "MIT",
+    "local_sha256": "83c6d9e67f918bd59080eaa0d8670dbf7009f38f00b5919131e1c473d6385b8f",
+    "path": "data/meituan",
+    "repo": "v2fly/domain-list-community",
+    "sha256": "83c6d9e67f918bd59080eaa0d8670dbf7009f38f00b5919131e1c473d6385b8f"
+  },
+  "v2fly/netease": {
+    "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
+    "license": "MIT",
+    "local_sha256": "154749a330243f7fcc62d5f8b2fc25da4f9d7f3fe039def883d28e329f599df7",
+    "path": "data/netease",
+    "repo": "v2fly/domain-list-community",
+    "sha256": "154749a330243f7fcc62d5f8b2fc25da4f9d7f3fe039def883d28e329f599df7"
+  },
+  "v2fly/tencent": {
+    "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
+    "license": "MIT",
+    "local_sha256": "ced1c622b5070b615e23155dc244a6ecfdf32a99360932c5ca0524be1879f0f4",
+    "path": "data/tencent",
+    "repo": "v2fly/domain-list-community",
+    "sha256": "ced1c622b5070b615e23155dc244a6ecfdf32a99360932c5ca0524be1879f0f4"
+  },
+  "v2fly/xiaohongshu": {
+    "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
+    "license": "MIT",
+    "local_sha256": "c02829a3660e6ddcc24e53a86b33735accf42613d493757564b59d217a06065d",
+    "path": "data/xiaohongshu",
+    "repo": "v2fly/domain-list-community",
+    "sha256": "c02829a3660e6ddcc24e53a86b33735accf42613d493757564b59d217a06065d"
+  }
+}

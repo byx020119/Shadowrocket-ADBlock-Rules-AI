@@ -1,0 +1,7 @@
+# Keep the resolver split and IPv6 baseline stable during the first device test.
+ipv6 = false
+bypass-system = true
+skip-proxy = ["192.168.0.0/16", "10.0.0.0/8", "172.16.0.0/12", "fe80::/10", "fc00::/7", "localhost", "*.local", "*.lan", "*.internal", "captive.apple.com"]
+dns-server = ["https://1.1.1.1/dns-query#proxy"]
+direct-dns-server = ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"]
+fallback-dns-server = ["https://dns.google/dns-query#proxy"]

@@ -1,0 +1,39 @@
+{
+  "claude": {
+    "payload": "shadowrocket://config/add/https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/claude.conf",
+    "sha256": "10744807a21e314359c36d9b06cc14c3b419c33b1522e7bc6b98a591ea251046",
+    "url": "https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/claude.conf"
+  },
+  "muse": {
+    "payload": "shadowrocket://config/add/https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/muse.conf",
+    "sha256": "07c1c92f33b02930309d5845e224998b1bfbaac3013f803527504e8b16882bd0",
+    "url": "https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/muse.conf"
+  },
+  "routing": {
+    "payload": "shadowrocket://config/add/https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/routing.conf",
+    "sha256": "45857859fc6e14a5427a08d9a157c9f23fa68475d55fce1671b4fa75defa6cd3",
+    "url": "https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/routing.conf",
+    "url_png_sha256": "e536a99db1f9289763e77685f8c1953df12cbb85f1a791eb66cefea9fa64bbfc"
+  },
+  "siri2": {
+    "payload": "shadowrocket://config/add/https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/siri2.conf",
+    "sha256": "7865d57b01a8146a4a159456a2aa5a50390774833a7e02693c7968b40352ea2a",
+    "url": "https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/siri2.conf"
+  },
+  "siri3": {
+    "payload": "shadowrocket://config/add/https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/siri3.conf",
+    "sha256": "dd81ef76954c449383d3daae18bd6d370e281908ab94b056b929aa6f9c36f62d",
+    "url": "https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/siri3.conf"
+  },
+  "standard": {
+    "payload": "shadowrocket://config/add/https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/standard.conf",
+    "sha256": "73f13e1d9ba2646f886f4ca98803c20b531f09a64be7d2603c27ca2df110455c",
+    "url": "https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/standard.conf",
+    "url_png_sha256": "3d1a72e777147bc6febd32c3266921d7cef17cdf25ba7a715701187f02a47424"
+  },
+  "telegram": {
+    "payload": "shadowrocket://config/add/https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/telegram.conf",
+    "sha256": "0feff9ed7e4f323e4c18ec76b26154986ee71be56ac2e16e4c048a2d5d8be419",
+    "url": "https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/telegram.conf"
+  }
+}
