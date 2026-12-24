@@ -1,4 +1,4 @@
-name: V2 offline checks
+name: V2 checks
 on:
   push:
     branches: [v2]
@@ -6,26 +6,15 @@ on:
     branches: [v2]
 permissions:
   contents: read
-concurrency:
-  group: v2-offline-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
-  offline:
+  test:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Verify the committed beta before rebuilding
-        run: python -m v2.routes verify
-      - name: Run synthetic tests
-        run: python -m unittest discover -s tests -v
-      - name: Reproduce without downloading data
-        run: |
-          python -m v2.routes build --locked --offline
-          git diff --exit-code -- v2/beta
-          test -z "$(git status --porcelain -- v2/beta)"
+      - run: python -B -m unittest discover -s tests -v

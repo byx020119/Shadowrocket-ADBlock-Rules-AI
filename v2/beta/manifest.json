@@ -1,85 +1,140 @@
 {
-  "base_url": "https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/",
-  "channel": "beta",
-  "counts": {
-    "routing.conf": {
-      "DIRECT": 568,
-      "PROXY": 175
+  "inputs": {
+    "anti": {
+      "path": "anti-ad-surge.txt",
+      "repo": "privacy-protection-tools/anti-AD",
+      "revision": "568fffbc73977d66a78767d534364bc83240f569",
+      "sha256": "fd3daf0b73296b0ca42af90993b5eea452cdb80a3912daa000b72fd04ea58e2b"
     },
-    "single/claude.conf": {
-      "DIRECT": 568,
-      "PROXY": 100,
-      "REJECT": 270
+    "awa": {
+      "path": "Filters/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list",
+      "repo": "TG-Twilight/AWAvenue-Ads-Rule",
+      "revision": "b70d71b65b83e0c152641bb6bb4dcf5375e286b7",
+      "sha256": "714b173245738e0451b956654bea7d95e1d06c90bcc58c8233de3e19f94603b0"
     },
-    "single/muse.conf": {
-      "DIRECT": 568,
-      "PROXY": 73,
-      "REJECT": 270
+    "felix": {
+      "path": "accelerated-domains.china.conf",
+      "repo": "felixonmars/dnsmasq-china-list",
+      "revision": "c931d4bc2e986e48a9dba125cbd14ebb8cd77473",
+      "sha256": "2dff4aa4bd6a9d90de4d95bb2e741f1192917bc0222c119d60b0b9d7b27fdc74"
     },
-    "single/siri2.conf": {
-      "DIRECT": 568,
-      "PROXY": 61,
-      "REJECT": 270
+    "johnshall": {
+      "path": "sr_ad_only.conf",
+      "repo": "Johnshall/Shadowrocket-ADBlock-Rules-Forever",
+      "revision": "a4cb4055d4d93ef5a6227ac244b40d92406d892c",
+      "sha256": "a92aeefaae595eba24bc9cced6bb6c7d135b7c27b316222dfa73f9e89d441aae"
     },
-    "single/siri3.conf": {
-      "DIRECT": 568,
-      "PROXY": 72,
-      "REJECT": 270
-    },
-    "single/telegram.conf": {
-      "DIRECT": 568,
-      "PROXY": 50,
-      "REJECT": 270
-    },
-    "standard.conf": {
-      "DIRECT": 568,
-      "PROXY": 175,
-      "REJECT": 270
+    "v2fly": {
+      "path": "data/",
+      "repo": "v2fly/domain-list-community",
+      "revision": "2bf8665122405d576138a21d3c7d98858850b3ef",
+      "sha256": "8a32b39bbb266e74dd6d5aff5cdd2fa98c2b6abced4184085653ce5ceb75310f"
     }
   },
-  "files": {
-    "NOTICE": "e5bb7e44b80dee955de60ea3ad99faa6a38835715efa0a4c63027dd5131f4b7f",
-    "licenses/awa.txt": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
-    "licenses/felix.txt": "f9e00539c44942d94e3c6d20f0c90e63e810ea181b10f16a252c93e4ea5cefd7",
-    "licenses/v2fly.txt": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
-    "lists/all.list": "10189dc584cf94511b76b59a704f1575a211a8b21fd895b8e2612dc5da9ec724",
-    "lists/claude.list": "ac160b6ea43470f682b1aaa8829c16b44a46d40cf6d3bc38b307d0f89806a803",
-    "lists/muse.list": "bec43832e7a9dd05970c7e12f2676f1d87e3c12bd3f93d1561b8157cdfde6f2c",
-    "lists/siri2.list": "98602620a9e34ce040dcce93d77b0d3767ce71acdb49ebf9fe65142667baa922",
-    "lists/siri3.list": "f9a47e9ab0b29d9d3a7be057feec0f0230e399c3d77a3f2510a6ff37ee4bdff4",
-    "lists/telegram.list": "7848e85447ea94c6bf494f9898715cbe8495b67fa45230a798915f16e55f4da6",
-    "routing.conf": "296bc2202b8d385b0ef6b7fb6f1a298610df3e706a9195b104c5da2c8e91cb4f",
-    "single/claude.conf": "d5865f6aa70787da53f7a080474e026314e8a68729dee4574c03cafbd009198c",
-    "single/muse.conf": "a6d3ab8596211d879d721572acb954a198bfef048930df14bbfe97c94046c1f3",
-    "single/siri2.conf": "47eed8cd184ad7bb18296efc807d04d32f70039a1e78ae8f9ea5f53ee9d79e19",
-    "single/siri3.conf": "41988cf91d31b0880fe6d94b7aad84e3be02ecad1278d24195f65d75476995da",
-    "single/telegram.conf": "3945cbe60cd98cdb31c9c044d6cd5c10763f53dc7ae172d743c5fb413f4af3e3",
-    "standard.conf": "b1e36e5b23e7566a5b5b6a42d973596287f10f3c58a0cffe73306f0399b9f54e"
+  "outputs": {
+    "lite.conf": {
+      "bytes": 155175,
+      "rules": 4590,
+      "sha256": "fc3df4ac9b231456755e4854d38614094ffc2c0e0b3710c9e347dcf4f7a93a0b"
+    },
+    "standard.conf": {
+      "bytes": 2514598,
+      "rules": 64208,
+      "sha256": "8de9053ba987aca182c825a4c44008585bb31fb3ccdb0dbde65a7fc62aff85e1"
+    }
   },
-  "format": 1,
-  "policy_sha256": {
-    "policy/ads/approved.list": "0a0a8be825083d4a84409a4283fd93cf23e33fecd996fb3cf954acc74cd36de6",
-    "policy/cn/hosts.list": "099aa422e621c1fa3c4fbce71a16bdbecd717b2ee1a180f1f0a65d7edaf43cfc",
-    "policy/cn/local.list": "4bcf162a4846ded445d0cc1c32d9e56989ca3cb4885d37bd97eb995ed46f5781",
-    "policy/cn/media.list": "3dda9c3abe9622127d2d31311908bea7aab3055b6a5badcee2fe9aa32fbf4297",
-    "policy/cn/products.toml": "e5a0695b59dfeffc83b81d6ff1dd2859c62f24842ced18e974e12608aa723190",
-    "policy/general.toml": "a875680e3f5d90bfd6d423313d53a935c3985baca2cc817913f83dad8c867787",
-    "policy/local.list": "8b0ab44767a13e67eaa698c1a066832d465674fb6bdc98cc8eb039021bb41e80",
-    "policy/overseas.list": "9e73f551fc970d5f902035a6fec376f61e6d32af87b1c3be507a9bd27db92218",
-    "policy/profiles.toml": "b5d11d1e3d2d6057eee18afee504a68b48be079f40e3e826ded8763f7161062a",
-    "policy/services/claude.list": "11f2152a18f36515defae243e82c80ca49e552ccbda87337e5fc424f9f81f641",
-    "policy/services/muse.list": "649b12b529dcf647a8b9af2589a1a140fae63136b09684b2d1399fb07005c361",
-    "policy/services/siri2.list": "69907358b2ca8a9f40e464b7b204541a17a25ea0c24b782a1f23415601974567",
-    "policy/services/siri3.list": "577b852407d4414f8b47fc0bd0ee14921958fc5dc63076457aaa4095978b94ce",
-    "policy/services/telegram.list": "0e4537b6185c94df58c0db9c8f0bf86a804c7d0bb97a68a375a6af4139d472f8"
-  },
-  "services": {
-    "all": 135,
-    "claude": 60,
-    "muse": 33,
-    "siri2": 21,
-    "siri3": 32,
-    "telegram": 10
-  },
-  "sources_lock_sha256": "eb6eea665f427a457559bb4bc9eff9a6469c065a2d8c128f4117b873694346bd"
+  "stats": {
+    "active_families": 127,
+    "business_apex": [
+      "36kr.com",
+      "aixifan.com",
+      "bitauto.com",
+      "fqnovel.com",
+      "hupu.com",
+      "ifanrusercontent.com",
+      "jiemian.com",
+      "kkmh.com",
+      "kuaiduizuoye.com",
+      "lizhifm.com",
+      "meitu.com",
+      "meitudata.com",
+      "mihoyo.com",
+      "qdmm.com",
+      "qidian.com",
+      "qm989.com",
+      "ruanmei.com",
+      "ruguoapp.com",
+      "suning.com",
+      "umiwi.com",
+      "v3mh.com",
+      "win7china.com",
+      "wtzw.com",
+      "xmcimg.com",
+      "yiche.com",
+      "yuanfudao.com",
+      "zybang.com"
+    ],
+    "cn_product_rules": 3755,
+    "dual": 3181,
+    "felix_domains": 107673,
+    "held_exact": [
+      "a0.app.xiaomi.com",
+      "c.evidon.com",
+      "c.gj.qq.com",
+      "kepler.jd.com",
+      "tagtic.cn"
+    ],
+    "lite_exact": 636,
+    "lite_excluded_p0": [
+      "an.facebook.com"
+    ],
+    "new_family": 0,
+    "p0": 135,
+    "p0_ad_priority": [
+      "ads.sift.co.uk",
+      "azimuthsifters.cyou",
+      "browser-http-intake.logs.datadoghq.com",
+      "browser-http-intake.logs.datadoghq.eu",
+      "crepysifters.click",
+      "greyscassenaoutsift.cyou",
+      "liangsresift.com",
+      "metrics.icloud.com",
+      "modemsiftinglung.cyou",
+      "paternitypassengersift.com",
+      "resiftrestis.com",
+      "rum-http-intake.logs.datadoghq.com",
+      "rum-http-intake.logs.datadoghq.eu",
+      "sentrydramm.com",
+      "session-replay.browser-intake-datadoghq.com",
+      "siftingshrouds.click",
+      "siftoctaveuntimed.qpon"
+    ],
+    "primary": 539,
+    "regional_added": [
+      "DOMAIN-SUFFIX,c.mi.com,PROXY",
+      "DOMAIN-SUFFIX,global.market.xiaomi.com,PROXY",
+      "DOMAIN-SUFFIX,hk.weibo.com,PROXY",
+      "DOMAIN-SUFFIX,my.weibo.com,PROXY",
+      "DOMAIN-SUFFIX,overseas.weibo.com,PROXY",
+      "DOMAIN-SUFFIX,sg.weibo.com,PROXY",
+      "DOMAIN-SUFFIX,speedtest.hk.chinamobile.com,PROXY",
+      "DOMAIN-SUFFIX,speedtestbb.hk.chinamobile.com,PROXY",
+      "DOMAIN-SUFFIX,th.weibo.com,PROXY",
+      "DOMAIN-SUFFIX,tw.weibo.com,PROXY",
+      "DOMAIN-SUFFIX,us.weibo.com,PROXY"
+    ],
+    "standard_exact": 524,
+    "standard_net": 108,
+    "standard_suffix": 59622,
+    "vetoed": [
+      "doudou.com",
+      "mcbaas.work",
+      "mcdemo.show",
+      "mchost.guru",
+      "myparallelstory.com",
+      "pixeldance.com",
+      "tcwqqdy.guru",
+      "trae.guru"
+    ]
+  }
 }

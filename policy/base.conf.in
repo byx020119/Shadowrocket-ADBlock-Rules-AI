@@ -1,0 +1,96 @@
+# Shadowrocket Routes / V2 Beta / $profile
+# https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/v2
+# No nodes included. Sources, modifications and licenses: v2/beta/NOTICE
+
+[General]
+ipv6 = false
+bypass-system = true
+skip-proxy = 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, fe80::/10, fc00::/7, localhost, *.local, *.lan, *.internal, captive.apple.com
+dns-server = https://1.1.1.1/dns-query#proxy
+direct-dns-server = https://dns.alidns.com/dns-query, https://doh.pub/dns-query
+fallback-dns-server = https://dns.google/dns-query#proxy
+
+[Rule]
+
+# local
+DOMAIN,localhost,DIRECT
+DOMAIN-SUFFIX,lan,DIRECT
+DOMAIN-SUFFIX,local,DIRECT
+DOMAIN-SUFFIX,internal,DIRECT
+IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+IP-CIDR6,::1/128,DIRECT,no-resolve
+IP-CIDR6,fe80::/10,DIRECT,no-resolve
+IP-CIDR6,fc00::/7,DIRECT,no-resolve
+
+# P0
+$services
+
+# Advertising
+$ads
+
+# overseas
+$regional
+DOMAIN-SUFFIX,wetv.qq.com,PROXY
+DOMAIN-SUFFIX,wetv.vip,PROXY
+DOMAIN-SUFFIX,wetvinfo.com,PROXY
+DOMAIN-SUFFIX,bilibili.tv,PROXY
+DOMAIN-SUFFIX,biliintl.com,PROXY
+DOMAIN-SUFFIX,rednote.com,PROXY
+DOMAIN-SUFFIX,rednotecdn.com,PROXY
+DOMAIN-SUFFIX,tiktok.com,PROXY
+DOMAIN-SUFFIX,tiktokcdn.com,PROXY
+DOMAIN-SUFFIX,tiktokv.com,PROXY
+DOMAIN-SUFFIX,byteoversea.com,PROXY
+DOMAIN-SUFFIX,capcut.com,PROXY
+DOMAIN-SUFFIX,vibes.ai,PROXY
+DOMAIN-SUFFIX,openai.com,PROXY
+DOMAIN-SUFFIX,chatgpt.com,PROXY
+DOMAIN-SUFFIX,oaistatic.com,PROXY
+DOMAIN-SUFFIX,oaiusercontent.com,PROXY
+DOMAIN-SUFFIX,telegram.org,PROXY
+DOMAIN-SUFFIX,t.me,PROXY
+DOMAIN-SUFFIX,github.com,PROXY
+DOMAIN-SUFFIX,githubusercontent.com,PROXY
+DOMAIN-SUFFIX,githubassets.com,PROXY
+DOMAIN,registry.npmjs.org,PROXY
+DOMAIN,storage.googleapis.com,PROXY
+DOMAIN-SUFFIX,google.com,PROXY
+DOMAIN-SUFFIX,google.cn,PROXY
+DOMAIN-SUFFIX,youtube.com,PROXY
+DOMAIN-SUFFIX,googlevideo.com,PROXY
+DOMAIN-SUFFIX,gstatic.com,PROXY
+DOMAIN-SUFFIX,dns.google,PROXY
+DOMAIN-SUFFIX,cloudfront.net,PROXY
+
+# cn/media
+DOMAIN,v5-dy-ov-experiment.zjcdn.com,DIRECT
+DOMAIN,v3-dy-o.zjcdn.com,DIRECT
+
+# cn/hosts
+DOMAIN,cdn.ynuf.aliapp.org,DIRECT
+DOMAIN,ndstatic.cdn.bcebos.com,DIRECT
+DOMAIN,staticsns.cdn.bcebos.com,DIRECT
+DOMAIN,staticiot.cdn.bcebos.com,DIRECT
+DOMAIN,meeting.tencent.com,DIRECT
+DOMAIN,cdn.meeting.tencent.com,DIRECT
+
+# cn/products
+$domestic
+
+# cn/local
+DOMAIN,time.apple.com,DIRECT
+DOMAIN,time-ios.apple.com,DIRECT
+DOMAIN,captive.apple.com,DIRECT
+DOMAIN,dns.alidns.com,DIRECT
+DOMAIN,doh.pub,DIRECT
+DOMAIN-SUFFIX,cn,DIRECT
+DOMAIN-SUFFIX,apps.apple.com,DIRECT
+DOMAIN-SUFFIX,itunes.apple.com,DIRECT
+
+# fallback
+GEOIP,CN,DIRECT
+FINAL,PROXY

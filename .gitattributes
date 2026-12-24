@@ -1,11 +1,3 @@
-# Keep repository attributes and Shadowrocket configs portable.
-.gitattributes text eol=lf
-*.conf text eol=lf
-v2/vendor/** -text
-v2/beta/licenses/** -text
-v2/qr/*.png binary
-*.list text eol=lf
-*.toml text eol=lf
-*.json text eol=lf
-v2/NOTICE text eol=lf
-v2/beta/NOTICE text eol=lf
+* text=auto eol=lf
+*.png binary
+v2/beta/licenses/* -text

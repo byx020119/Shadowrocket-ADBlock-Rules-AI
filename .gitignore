@@ -1,13 +1,4 @@
-/build/
-.venv/
 __pycache__/
 *.py[cod]
-.pytest_cache/
 .DS_Store
-*.db
-*.db-*
-*.sqlite*
-*.log
-*.har
-*.pcap*
-.env
+.cache/
