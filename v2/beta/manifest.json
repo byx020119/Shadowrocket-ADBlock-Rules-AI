@@ -37,6 +37,31 @@
       "rules": 4590,
       "sha256": "fc3df4ac9b231456755e4854d38614094ffc2c0e0b3710c9e347dcf4f7a93a0b"
     },
+    "single/claude.conf": {
+      "bytes": 152428,
+      "rules": 4515,
+      "sha256": "e31d4b0c524379bbd9e4f7c3072a14709f86a78a22e1b9047f0b94d57f1d3777"
+    },
+    "single/muse.conf": {
+      "bytes": 151439,
+      "rules": 4488,
+      "sha256": "56353765609c7d47cfef35ea3bc77d5a3ce189fe48740c2239cbfd06f7a98c6f"
+    },
+    "single/siri2.conf": {
+      "bytes": 151114,
+      "rules": 4476,
+      "sha256": "b66cc4ebf090b54f4de20fdb67dca11ae466c92da6a713ec46d24f0715aef6ec"
+    },
+    "single/siri3.conf": {
+      "bytes": 151517,
+      "rules": 4487,
+      "sha256": "865ca8c07df2e648ee3d042c7c70a30358727b78757658020fe25a7e9fcb18d0"
+    },
+    "single/telegram.conf": {
+      "bytes": 150720,
+      "rules": 4465,
+      "sha256": "8422dbc44576f81a9746b6875e8231fef93348dfb8c77235ca8b272e4a022cc8"
+    },
     "standard.conf": {
       "bytes": 2514598,
       "rules": 64208,

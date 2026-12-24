@@ -1,7 +1,7 @@
 """Offline assertions on both the released (or staged) profiles and the updater."""
 
 from pathlib import Path
-import ipaddress as ip, os, tempfile, unittest
+import ipaddress as ip, json, os, tempfile, unittest
 from unittest.mock import patch
 import build as b
 from sources import load
@@ -112,6 +112,44 @@ class Profiles(unittest.TestCase):
                 for host in items.split():
                     self.assertEqual(match(s, host, True), "PROXY", (name, host))
             self.assertEqual(match(s, "192.0.2.9", True, "399358"), "PROXY")
+
+    def test_single_profiles_only_replace_the_lite_service_block(self):
+        probes = {
+            "claude": ("api.anthropic.com", "anthropic.auth0.com"),
+            "muse": ("auth.meta.com", "hatch.ecto1.ai"),
+            "siri2": ("guzzoni.apple.com", "apple-relay.cloudflare.com"),
+            "siri3": ("guzzoni.apple.com", "seed.siri.apple.com"),
+            "telegram": ("courier.push.apple.com", "17.249.0.1", "2620:149:a44::1"),
+        }
+        self.assertEqual(set(probes), set(b.SERVICES))
+        prefix, rest = self.cfg["lite"].split("# P0\n")
+        tail = rest.split("# Advertising\n")[1]
+        for name, hosts in probes.items():
+            key = f"single/{name}.conf"
+            s = (FOLDER / key).read_text()
+            with self.subTest(service=name):
+                header, rest = s.split("# P0\n")
+                block, common = rest.split("# Advertising\n")
+                self.assertEqual(
+                    header, prefix.replace("/ lite\n", f"/ single/{name}\n")
+                )
+                self.assertEqual(common, tail)
+                raw = b.rows((b.OUT / "lists" / (name + ".list")).read_text())
+                expected = []
+                for row in raw:
+                    parts = row.split(",")
+                    parts.insert(2, "PROXY")
+                    expected.append(",".join(parts))
+                self.assertEqual(b.rows(block), expected)
+                self.assertEqual(
+                    len(b.rows(s.split("[Rule]")[1])),
+                    self.lock["outputs"][key]["rules"],
+                )
+                for host in hosts:
+                    self.assertEqual(match(s, host, True), "PROXY", host)
+                self.assertEqual(match(s, "googleads.g.doubleclick.net"), "REJECT")
+                self.assertEqual(match(s, "v.douyinvod.com"), "DIRECT")
+                self.assertEqual(match(s, "unknown.example"), "PROXY")
 
     def test_cn_expansion_boundaries(self):
         for s in self.cfg.values():
@@ -417,6 +455,36 @@ class Updates(unittest.TestCase):
         with self.assertRaises(ValueError):
             b.plan(b.OUT, {**self.raw, "johnshall": ""}, {})
         self.assertEqual(before, b.read(b.OUT)[0])
+
+    def test_lite_change_stages_all_singles_and_rejects_corruption(self):
+        before, manifest = b.read(b.OUT)
+        candidate = dict(before)
+        for name in b.CONFIGS:
+            if name == "standard.conf":
+                continue
+            payload = candidate[name].replace(
+                b"# Advertising\n", b"# Advertising\nDOMAIN,added.example,REJECT\n"
+            )
+            candidate[name] = payload
+            info = manifest["outputs"][name]
+            info.update(
+                bytes=len(payload), sha256=b.digest(payload), rules=info["rules"] + 1
+            )
+        manifest["stats"]["lite_exact"] += 1
+        candidate["manifest.json"] = json.dumps(manifest).encode()
+        with tempfile.TemporaryDirectory() as temp:
+            stage = Path(temp) / "candidate"
+            with (
+                patch.object(b, "load", return_value=({}, {})),
+                patch.object(b, "generate", return_value=candidate),
+                patch("sys.argv", ["build.py", "update", "--out", str(stage)]),
+            ):
+                b.main()
+            self.assertEqual(b.read(stage)[0], candidate)
+            (stage / "single/claude.conf").write_bytes(b"corrupt")
+            with self.assertRaisesRegex(ValueError, "corrupt single/claude"):
+                b.read(stage)
+        self.assertEqual(b.read(b.OUT)[0], before)
 
     def test_reject_paired_mass_replacement(self):
         originals = {k: (b.OUT / (k + ".conf")).read_text() for k in b.NAMES}

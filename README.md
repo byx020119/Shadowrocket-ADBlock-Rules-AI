@@ -16,7 +16,38 @@ Claude 与 Claude Code、Meta Muse、Siri 2、Siri 3、Telegram 推送优先走�
 | [Standard 订阅链接](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/standard.conf) | [Lite 订阅链接](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/lite.conf) |
 | 精确主机、广告后缀和 IP 拦截 | 只拦截复核过的精确广告主机 |
 
-已有 Standard 订阅可直接刷新，地址不变。旧 Routing 和单项完整配置保留原链接，停止更新。需要继续接收新规则的用户可改订以上任一版本。[V1 用户继续使用 main 分支](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/main)。
+已有 Standard、Lite 或单项订阅可沿用原地址。旧 Routing 链接仅保留历史配置。[V1 用户可继续使用 main 分支](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/main)。
+
+**自动更新**　[GitHub 每天检查上游](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/actions/workflows/v2-daily.yml)。首次导入远程配置后，在 Shadowrocket 的「设置 → 自动更新 → 配置」里开启自动后台更新，间隔选 1 天，并允许 iOS 后台 App 刷新。设备实际刷新时间由系统安排。远程更新会覆盖本地编辑，详见[客户端更新说明](https://github.com/LOWERTOP/Shadowrocket#自动更新)。
+
+## 单独导入专项规则
+
+**想直接使用一项**　复制下表的 `.conf` 链接，或展开下方二维码扫码。每份单项配置沿用 Lite 的 DNS、国内白名单、广告过滤和代理兜底，只优先匹配所选专项。选用一份完整配置会替换当前生效的配置。需要同时保护多个专项时，建议使用上方整合版。
+
+**想保留自己的配置**　复制 `.list` 直链，在现有配置的「规则」中添加 `RULE-SET`，策略选 `PROXY`，排在必要的本地规则之后、广告和国内直连之前。可以按需组合，也可引用 [all.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/lists/all.list)。纯规则不改 DNS。整合版已内置全部专项。
+
+| 专项 | 覆盖范围 | 单项完整配置 | 纯规则直链 |
+| --- | --- | --- | --- |
+| **Claude / Claude Code** | Anthropic、登录验证、API 与开发工具 | [claude.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/claude.conf) | [claude.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/lists/claude.list) |
+| **Meta Muse** | Muse、Meta AI、账号与相关后端 | [muse.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/muse.conf) | [muse.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/lists/muse.list) |
+| **二代 Siri** | Apple Intelligence、PCC 与 ChatGPT 扩展 | [siri2.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/siri2.conf) | [siri2.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/lists/siri2.list) |
+| **三代 Siri** | 包含二代和新增 Siri AI 接入点 | [siri3.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/siri3.conf) | [siri3.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/lists/siri3.list) |
+| **Telegram 推送** | 多个应用共用的 Apple 推送服务 APNs | [telegram.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/telegram.conf) | [telegram.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/lists/telegram.list) |
+
+<details>
+<summary><strong>展开五个单项配置的二维码</strong></summary>
+
+| 专项 | 扫码导入完整配置 |
+| :--- | :---: |
+| [Claude / Claude Code](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/claude.conf) | <img src="v2/qr/claude.png" width="210" alt="Claude / Claude Code 单项配置二维码"> |
+| [Meta Muse](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/muse.conf) | <img src="v2/qr/muse.png" width="210" alt="Meta Muse 单项配置二维码"> |
+| [二代 Siri](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/siri2.conf) | <img src="v2/qr/siri2.png" width="210" alt="二代 Siri 单项配置二维码"> |
+| [三代 Siri](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/siri3.conf) | <img src="v2/qr/siri3.png" width="210" alt="三代 Siri 单项配置二维码"> |
+| [Telegram 推送](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/telegram.conf) | <img src="v2/qr/telegram.png" width="210" alt="Telegram 推送 单项配置二维码"> |
+
+</details>
+
+[查看手工整理的专项规则来源、实测记录与取舍](RULES_SOURCES.md)
 
 ## 规则上游与维护
 
@@ -40,13 +71,13 @@ anti-AD 的[来源说明](https://github.com/privacy-protection-tools/anti-AD#sp
 
 ### 项目独立维护的规则
 
-[Claude](v2/beta/lists/claude.list)、[Meta Muse](v2/beta/lists/muse.list) 等[专项规则](v2/beta/lists/)由维护者结合[项目原有来源](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/blob/938364f28a6efa1354c8e5dd27cbb4b695e156da/RULES_SOURCES.md)与使用反馈逐项复核。DNS、系统旁路、手工例外和兜底顺序由[配置模板](policy/base.conf.in)控制。每日更新仅写入配置和构建清单。
+Claude、Meta Muse 等[专项规则](v2/beta/lists/)由维护者逐项审核，官方资料、社区参考和实测记录见 [RULES_SOURCES.md](RULES_SOURCES.md)。DNS、系统旁路、手工例外和兜底由[配置模板](policy/base.conf.in)控制。每日任务不会修改这些文件。
 
 ### 分流顺序
 
 必要的本地和私网规则 → 专项代理 → 广告 → 海外例外 → 国内业务与基础服务 → GEOIP,CN,DIRECT → FINAL,PROXY。
 
-- [全部专项](v2/beta/lists/all.list) ｜ [Claude](v2/beta/lists/claude.list) ｜ [Muse](v2/beta/lists/muse.list) ｜ [Siri 2](v2/beta/lists/siri2.list) ｜ [Siri 3](v2/beta/lists/siri3.list) ｜ [Telegram](v2/beta/lists/telegram.list)。完整配置已内置，无须重复添加。Telegram 的 APNs 通道与其他应用共用。
+- 三代 Siri 包含二代。Telegram 所用的 APNs 通道与其他应用共用。
 - 直连使用阿里、腾讯 DoH。默认 Cloudflare、备用 Google DoH 标记为经代理查询。保留原有系统旁路和 IPv6 选项。未识别的域名仍有机会命中中国地址直连。实际 DNS 出口、服务可用性和区域限制还取决于客户端、节点与账号。
 - 配置不含节点、证书、解密和脚本。域名过滤难以区分同一主机提供的内容与广告。
 
@@ -60,14 +91,19 @@ anti-AD 的[来源说明](https://github.com/privacy-protection-tools/anti-AD#sp
 
 [输入版本、哈希、数量与例外](v2/beta/manifest.json) ｜ [来源与许可](v2/beta/NOTICE)
 
-**Beta 阶段尚未启用定时发布。** 当前由维护者更新，提交到 v2 后自动运行测试。以下是计划中的每日更新流程，设备在刷新订阅后使用新版。
+[V2 每日更新](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/actions/workflows/v2-daily.yml)计划于北京时间每天 **10:17** 运行，GitHub 可能延迟调度。定时入口在 [main](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/blob/main/.github/workflows/v2-daily.yml)，只向 `v2` 发布。
 
 1. [下载脚本](sources.py)先锁定上游仓库的提交，按版本获取文件并记录 SHA-256。
 2. [构建脚本](build.py)从头筛选，重新计算新增和撤销。上游删除一条规则后，其他有效来源仍可能覆盖同一目标。
 3. 复核专项优先级、广告、国内业务和变更幅度。下载失败、格式异常或测试失败时保留上一版。
-4. 仅当配置内容发生变化且校验通过时，同时更新 Standard、Lite 和构建清单。
+4. 七份配置一起校验。仅在配置变化且分支仍与测试版本一致时，才将变更的配置和清单一起提交。没有变化就跳过发布。
 
-维护者使用 Python 3.12，在本目录执行。
+<details>
+<summary>维护者复现、暂停和回滚</summary>
+
+手动运行工作流时默认只检查，勾选 `publish` 后可发布通过测试的变化。将仓库变量 `V2_PAUSED` 设为 `true` 可暂停定时构建和所有自动发布，手动检查仍可运行。需要回滚时，先暂停，再在 `v2` 撤销对应的自动更新提交，确认测试通过后恢复。发生变化的批次保留 14 天输入与产物。
+
+使用 Python 3.12 在仓库根目录复现。
 
 ```bash
 python3 -B -m unittest discover -s tests -v
@@ -77,3 +113,5 @@ python3 -B build.py update --out .cache/candidate
 ```
 
 第二行按清单校验上游并建立本地缓存，第三行用缓存离线重建。最后一行只把变化写入新的候选目录，重复运行请选用不存在的目录。规则未变化时不生成目录。更新脚本不会提交或推送。
+
+</details>

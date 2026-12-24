@@ -1,4 +1,4 @@
-"""Build two Shadowrocket subscriptions using Python 3.12+. No git writes."""
+"""Build the two bundles and per-service Lite subscriptions. No git writes."""
 
 import argparse, ipaddress as ip, json, os, re, tempfile, tomllib
 from pathlib import Path
@@ -9,7 +9,10 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "v2/beta"
 POLICY = ROOT / "policy"
 NAMES = ("standard", "lite")
-FILES = ("standard.conf", "lite.conf", "manifest.json")
+SERVICES = ("siri2", "siri3", "muse", "telegram", "claude")
+PROFILES = NAMES + tuple("single/" + name for name in SERVICES)
+CONFIGS = tuple(name + ".conf" for name in PROFILES)
+FILES = CONFIGS + ("manifest.json",)
 P0 = "10189dc584cf94511b76b59a704f1575a211a8b21fd895b8e2612dc5da9ec724"
 FAMILIES = re.compile(
     r"(?:api|app|img|image|pic|video|vod|static|live|media|music|file|res|cache|assets)\.(?:com|net|org)"
@@ -44,23 +47,21 @@ def rows(text):
     ]
 
 
-def service_rules():
+def service_rules(service="all"):
     path = OUT / "lists"
     data = (path / "all.list").read_bytes()
     check(digest(data) == P0, "P0 changed, explicit review required")
-    parts = [
-        rows((path / (n + ".list")).read_text())
-        for n in ("siri2", "siri3", "muse", "telegram", "claude")
-    ]
+    parts = [rows((path / (n + ".list")).read_text()) for n in SERVICES]
     check(
         [len(p) for p in parts] == [21, 32, 33, 10, 60] and parts[1][:21] == parts[0],
         "service inheritance",
     )
     allrows = list(dict.fromkeys(r for p in parts for r in p))
     check(allrows == rows(data.decode()), "individual P0 list drift")
+    selected = allrows if service == "all" else parts[SERVICES.index(service)]
     return [
         ",".join([k, h, "PROXY", *rest])
-        for k, h, *rest in (r.split(",") for r in allrows)
+        for k, h, *rest in (r.split(",") for r in selected)
     ]
 
 
@@ -408,17 +409,21 @@ def render(raw):
         "lite": ["DOMAIN," + h + ",REJECT" for h in sorted(lite)],
     }
     configs = {}
-    for key in NAMES:
+    for key in PROFILES:
+        selected = p0 if key in NAMES else service_rules(key.removeprefix("single/"))
         configs[key] = Template(template).substitute(
             profile=key,
-            services="\n".join(p0),
-            ads="\n".join(ad[key]),
+            services="\n".join(selected),
+            ads="\n".join(ad["standard" if key == "standard" else "lite"]),
             domestic="\n".join(
                 ["DOMAIN," + h + ",DIRECT" for h in sorted(exact)]
                 + ["DOMAIN-SUFFIX," + h + ",DIRECT" for h in sorted(direct)]
             ),
             regional="\n".join(regional),
         )
+        route_rows = rows(configs[key].split("[Rule]")[1])
+        check(route_rows[12 : 12 + len(selected)] == selected, "P0 priority drift")
+        check(route_rows[-2:] == ["GEOIP,CN,DIRECT", "FINAL,PROXY"], "fallback drift")
     # Statistics describe only this build. Preserve the old manifest if the payload is unchanged.
     meta.update(
         held_exact=sorted(held),
@@ -432,10 +437,6 @@ def render(raw):
         standard_net=len(nets),
         lite_exact=len(lite),
     )
-    for cfg in configs.values():
-        route_rows = rows(cfg.split("[Rule]")[1])
-        check(route_rows[12 : 12 + len(p0)] == p0, "P0 priority drift")
-        check(route_rows[-2:] == ["GEOIP,CN,DIRECT", "FINAL,PROXY"], "fallback drift")
     return configs, meta
 
 
@@ -509,9 +510,12 @@ def generate(raw, lock):
 def read(directory):
     files = {k: (directory / k).read_bytes() for k in FILES}
     manifest = json.loads(files["manifest.json"])
-    for key in FILES[:2]:
+    check(set(manifest["outputs"]) == set(CONFIGS), "incomplete manifest")
+    for key in CONFIGS:
+        info = manifest["outputs"][key]
         check(
-            digest(files[key]) == manifest["outputs"][key]["sha256"], "corrupt " + key
+            len(files[key]) == info["bytes"] and digest(files[key]) == info["sha256"],
+            "corrupt " + key,
         )
     return files, manifest
 
@@ -521,7 +525,7 @@ def plan(directory, raw, lock):
     files = generate(raw, lock)
     for key, info in lock.items():
         print(key, info["revision"][:12])
-    if all(before[k] == files[k] for k in FILES[:2]):
+    if all(before[k] == files[k] for k in CONFIGS):
         print("No rule changes. Keep last published provenance.")
         return {}
     old_count = manifest["stats"]["felix_domains"]
@@ -550,7 +554,7 @@ def main():
             args.out.parent.mkdir(parents=True, exist_ok=True)
             with tempfile.TemporaryDirectory(dir=args.out.parent) as tmp:
                 stage = Path(tmp) / "stage"
-                stage.mkdir()
+                (stage / "single").mkdir(parents=True)
                 for k, v in files.items():
                     (stage / k).write_bytes(v)
                 check(read(stage)[0] == files, "staging error")
@@ -561,7 +565,7 @@ def main():
             *load(args.cache, manifest["inputs"], offline=args.mode == "offline")
         )
         check(files == before, "committed output not reproducible")
-        print("Both profiles reproduced.")
+        print(f"All {len(CONFIGS)} profiles reproduced.")
 
 
 if __name__ == "__main__":
