@@ -1,5 +1,14 @@
 # V2 Beta 迁移说明
 
+## 国内常用 App 更新
+
+相对 [首版 Beta](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/d94504e85e7fbb25573eeab1fff4c935dacd12ec)，新增 215 条直连后缀和 6 条精确直连主机。另有 9 条区域代理例外。Standard 从 783 条变为 1,013 条，Routing 从 513 条变为 743 条，计数包含 GEOIP 和 FINAL。
+
+- 国内产品和媒体规则从 326 条增至 547 条。筛选范围扩至 60 个 v2fly 文件，并保留 felixonmars 精选后缀。两者沿用本分支原有的锁定提交。
+- 对 `bytednsdoc.com`、`bytetos.com` 和 `doupay.com` 使用后缀直连。对 `cdn.ynuf.aliapp.org` 使用精确直连，保留 `zjcdn.com` 下两条精确视频规则。未增加整段 IP、共享云存储父域或 ASN 直连。
+- 微博的七个海外子域和中国移动的两个香港测速域名按上游 `@!cn` 标记优先代理。已有的国内微博和视频等常规入口保持直连。
+- 五个专项的规则、优先级、广告集合、DNS、GEOIP、FINAL 和二维码地址沿用上一版。无需替换 V1 订阅。
+
 ## 保留
 
 - 原始基线为本仓库 [8d15e35](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/8d15e354495f5cf90726f17620c08673cf8a2be2)。旧六份 `.conf` 与六份 `.list` 的路径未变。V2 的订阅路径独立，不替换旧订阅。

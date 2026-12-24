@@ -120,10 +120,16 @@ def domestic(lock):
             )
     for host in entries((ROOT / "vendor/felix/selected.txt").read_text()):
         rules.append(Rule.parse("DOMAIN-SUFFIX," + host, "DIRECT", "felix"))
-    for name in ("media", "local"):
-        rules.extend(
-            parse_list((POLICY / f"cn/{name}.list").read_text(), "DIRECT", f"cn/{name}")
+    for name in ("media", "hosts", "local"):
+        selected = parse_list(
+            (POLICY / f"cn/{name}.list").read_text(), "DIRECT", f"cn/{name}"
         )
+        if name in {"media", "hosts"}:
+            check(
+                all(r.kind == "DOMAIN" for r in selected),
+                f"shared hosts require exact DOMAIN: {name}",
+            )
+        rules.extend(selected)
     return rules, foreign
 
 

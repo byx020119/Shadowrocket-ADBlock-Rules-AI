@@ -50,7 +50,7 @@ https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/
 
 </details>
 
-二维码是随仓库保存的本地图片，内容采用 [Shadowrocket 配置导入格式](https://github.com/LOWERTOP/Shadowrocket/blob/57ef0b35d008f3560dc288f7766b7c2c3e7a5d2f/README.md#L1841-L1844)。链接指向本仓库的 `v2` 分支，分支中的目录是 `v2/beta/`。**若当前只在本地查看，需先推送这个分支才可使用 GitHub 地址。** 可以直接把本地 [Routing](v2/beta/routing.conf) 或 [Standard](v2/beta/standard.conf) 传到手机，从文件导入。
+二维码随仓库保存，采用 [Shadowrocket 配置导入格式](https://github.com/LOWERTOP/Shadowrocket/blob/57ef0b35d008f3560dc288f7766b7c2c3e7a5d2f/README.md#L1841-L1844)。链接指向本仓库 `v2` 分支的 `v2/beta/` 目录。**已订阅 V2 的用户可以更新原远程配置并重新选用。** 核对文件中是否有 `DOMAIN-SUFFIX,doupay.com,DIRECT` 和 `DOMAIN,cdn.ynuf.aliapp.org,DIRECT`。本地导入的副本需重新下载。
 
 ## 五个独立专项
 
@@ -112,6 +112,23 @@ https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/
 ```
 
 </details>
+
+## 国内常用 App
+
+两份整合版和五份单项版使用相同的国内规则。下表列出适合在客户端检查的代表性场景。域名命中只说明这一条连接的策略，同一个 App 还可能使用第三方登录、共享 CDN 或纯 IP。
+
+| 场景 | 覆盖示例 | 可检查的直连域名 |
+|---|---|---|
+| 视频与直播 | 抖音、视频号、哔哩哔哩、快手、腾讯视频、爱奇艺、优酷、芒果 TV | `douyinvod.com`、`wxlivecdn.com`、`ksapisrv.com`、`71edge.com` |
+| 社交与音乐 | 微信、QQ、小红书、微博、知乎、豆瓣、网易云音乐、QQ 音乐 | `weixinbridge.com`、`xhscdn.com`、`weibocdn.com`、`music.126.net` |
+| 购物与支付 | 淘宝、天猫、闲鱼、京东、拼多多、美团、饿了么、支付宝 | `goofish.com`、`pddcdn.com`、`elemecdn.com`、`cdn.ynuf.aliapp.org` |
+| 网盘与下载 | 百度网盘、夸克、阿里云盘、腾讯微云、115、123 云盘 | `baidupcs.com`、`pan.quark.cn`、`alipan.com`、`115cdn.com` |
+| 办公与会议 | 飞书、钉钉、企业微信、腾讯会议、WPS | `feishucdn.com`、`work.weixin.qq.com`、`meeting.tencent.com` |
+| 国内 AI | 豆包、DeepSeek、腾讯元宝、千问、Kimi | `doubao.com`、`deepseek.com`、`yuanbao.tencent.com`、`qianwen.com`、`kimi.com` |
+| 出行与物流 | 高德、滴滴、携程、去哪儿、菜鸟、顺丰、中通 | `amap.com`、`didistatic.com`、`c-ctrip.com`、`cainiao.com` |
+| 金融与运营商 | 银联、银行、东方财富、雪球、移动、联通、电信 | `95516.com`、`dfcfw.com`、`10086.cn`、`10010.com`、`189.cn` |
+
+查看 [产品域名](v2/policy/cn/products.toml)、[补充后缀](v2/vendor/felix/selected.txt)、[精确主机](v2/policy/cn/hosts.list)、[视频主机](v2/policy/cn/media.list) 和 [海外例外](v2/policy/overseas.list)。部分入口已由 `.cn` 或产品父域覆盖。广告、海外例外和五个专项都在国内直连规则之前。
 
 ## 日常使用
 

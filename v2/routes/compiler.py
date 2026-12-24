@@ -117,8 +117,17 @@ def validate(local, p0, ads, external, cn, foreign):
     for r in external:
         for d in cn:
             if r.overlaps(d):
+                # The reviewed exception must be a strict child, not an
+                # overlapping parent or a catch-all from a product feed.
+                regional = (
+                    d.kind == r.kind == "DOMAIN-SUFFIX"
+                    and d.value in {"weibo.com", "chinamobile.com"}
+                    and r.value.endswith("." + d.value)
+                    and r.value in foreign
+                )
                 check(
-                    (r.value, d.value)
+                    regional
+                    or (r.value, d.value)
                     in {("wetv.qq.com", "qq.com"), ("google.cn", "cn")},
                     f"unreviewed overseas/direct intersection: {r.value} / {d.value}",
                 )

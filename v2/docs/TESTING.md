@@ -24,6 +24,9 @@
 
 ## 其他回归
 
+- 先确认更新后的远程配置含 `DOMAIN-SUFFIX,doupay.com,DIRECT`。在抖音观察 `lf3-static.bytednsdoc.com`、`lf3-infras.bytetos.com`、`api.doupay.com`，在支付宝观察 `cdn.ynuf.aliapp.org`。如果出现，预期直接命中域名直连。未出现记为未触发。
+- 分别试用快手或爱奇艺播放、网盘小文件下载、飞书文档和国内 AI 对话。观察内容接口、媒体或下载连接，并核对 Claude 与 Muse 等专项是否仍由相应代理规则命中。
+- 微博国内站 `www.weibo.com` 应直连，`overseas.weibo.com` 与 `wetv.qq.com` 应命中显式代理。未列出的 `zjcdn.com` 和 `aliapp.org` 主机继续交给地址判断。
 - 抖音短视频与直播、哔哩哔哩播放和弹幕、小红书图片和视频。检查资源是否走预期直连，避免把共享 CDN 整站划归国内。
 - 微信图片和语音、QQ 文件、淘宝、京东、美团和支付宝的登录、商品及确认页。无需产生订单或付款。
 - Standard 关注登录、验证码、图片、视频、客服及反复重试。Routing 不带广告规则，适合作对照。

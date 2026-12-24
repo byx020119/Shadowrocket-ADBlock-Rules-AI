@@ -35,6 +35,10 @@ python3 -m v2.routes diff --base v2/beta/routing.conf --candidate v2/beta/standa
 
 ## 审查公开上游
 
+国内规则分三类维护。在 `policy/cn/products.toml` 按上游文件名选择产品域名，通过 `vendor/felix/selected.txt` 补充后缀。共享资源只把已复核的主机加到 `policy/cn/hosts.list`，使用精确 `DOMAIN`。保留 `media.list` 的两条视频基线供 B2 诊断。增加规则时在 `tests/test_domestic.py` 同时检查业务主机、未知同级主机及海外版本。
+
+新增父后缀前，检查所有已锁定文件的 `@!cn` 子域。例如微博和中国移动的区域例外同时需要上游标记和 `policy/overseas.list` 的显式批准。编译器拒绝缺失的例外、未经批准的交叉匹配，以及覆盖专项规则的普通直连或广告规则。
+
 ```sh
 mkdir -p build
 python3 -m v2.routes refresh --report-only > build/candidates.json
