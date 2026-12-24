@@ -158,4 +158,12 @@ python3 -B build.py update --out .cache/candidate # 拉取最新上游并生成�
 
 ---
 
-完整上游提交、SHA-256 与许可信息见 [manifest.json](v2/beta/manifest.json)、[NOTICE](v2/beta/NOTICE) 与 [LICENSE](LICENSE)。
+## 致谢
+
+感谢以下开源仓库与社区项目为本项目提供上游数据、规则参考与排查思路：
+
+- **上游规则与基础数据**：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list)、[v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)、[TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)、[privacy-protection-tools/anti-AD](https://github.com/privacy-protection-tools/anti-AD)、[Johnshall/Shadowrocket-ADBlock-Rules-Forever](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever)
+- **Meta Muse 参考**：[juner922/muse-loon-rules](https://github.com/juner922/muse-loon-rules)、[mahdi-salmanzade/meta-muse-teardown](https://github.com/mahdi-salmanzade/meta-muse-teardown)、[VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules)
+- **Siri / Apple Intelligence 参考**：[ma-wenqian/ai-proxy-rules](https://github.com/ma-wenqian/ai-proxy-rules)、[iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules)、[LingJingMaster/Shadowrocket-Rules](https://github.com/LingJingMaster/Shadowrocket-Rules)、[Accademia/Additional_Rule_For_Clash](https://github.com/Accademia/Additional_Rule_For_Clash)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)、[Hawaiine/mihomo-rules](https://github.com/Hawaiine/mihomo-rules)、[BrownieCoder/SiriAI-RouteKit](https://github.com/BrownieCoder/SiriAI-RouteKit)
+
+更多专项文档、社区帖子与实测出处见 [RULES_SOURCES.md](RULES_SOURCES.md)；完整上游提交、SHA-256 与许可信息见 [manifest.json](v2/beta/manifest.json)、[NOTICE](v2/beta/NOTICE) 与 [LICENSE](LICENSE)。
