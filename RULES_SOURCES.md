@@ -153,7 +153,7 @@ V2 的 [DNS 设置](policy/base.conf.in)沿用以下安排。
 [all.list](v2/beta/lists/all.list) 按 Siri 2、Siri 3、Meta Muse、Telegram 推送、Claude 的顺序去重。Siri 3 包含 Siri 2 的条目，整合版只保留一次。Standard 和 Lite 均在必要的本地规则之后、广告和国内规则之前匹配全部专项。单项版只在这一段载入选定专项，其余规则与 Lite 一致。
 
 - 专项清单由维护者审核。调整时需同步维护各分项、合集、[构建校验](build.py)和[回归测试](tests/test_build.py)，并在此记录依据。
-- [每日任务](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/actions/workflows/v2-daily.yml)刷新国内与广告数据，只能发布两份整合配置、五份单项配置和[构建清单](v2/beta/manifest.json)。上游无法直接增删专项规则。
+- [每日任务](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/actions/workflows/v2-daily.yml)刷新国内与广告数据，只能发布两份整合配置、五份单项配置、[构建清单](v2/beta/manifest.json)和 README 的规则数量。上游无法直接增删专项规则。
 - V2 的 Johnshall 来源仅为 Standard 的广告后缀与 IPv4 拦截数据。完整来源、修改方式与许可见 [NOTICE](v2/beta/NOTICE)。
 
 欢迎通过 Issue 或 PR 提交遗漏域名、规则冲突和可公开的依据。请先移除账号、节点、令牌和个人日志。

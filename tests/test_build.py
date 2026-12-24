@@ -37,6 +37,20 @@ class Profiles(unittest.TestCase):
         data, cls.lock = b.read(FOLDER)
         cls.cfg = {k: data[k + ".conf"].decode() for k in b.NAMES}
 
+    def test_readme_matches_the_seven_published_or_staged_profiles(self):
+        template = (b.ROOT / "README.md").read_text()
+        published = b.ROOT if FOLDER == b.OUT else FOLDER
+        actual = (published / "README.md").read_text()
+        self.assertEqual(actual, b.counted_readme(b.read(FOLDER)[0], template))
+        for name in b.NAMES:
+            self.assertIn(
+                f"<!--count:{name}.cn-->{self.lock['stats']['cn_product_rules']:,}",
+                actual,
+            )
+            self.assertIn(
+                f"<!--count:{name}.ads-->{self.cfg[name].count(',REJECT'):,}", actual
+            )
+
     def test_same_route_and_tail(self):
         def common(s):
             return [r for r in b.rows(s) if ",REJECT" not in r]
@@ -456,6 +470,14 @@ class Updates(unittest.TestCase):
             b.plan(b.OUT, {**self.raw, "johnshall": ""}, {})
         self.assertEqual(before, b.read(b.OUT)[0])
 
+    def test_readme_rejects_missing_or_duplicate_counts(self):
+        files, _ = b.read(b.OUT)
+        template = (b.ROOT / "README.md").read_text()
+        mark = "<!--count:standard.total-->"
+        for bad in (template.replace(mark, ""), template + mark + "0"):
+            with self.assertRaisesRegex(ValueError, "README counter"):
+                b.counted_readme(files, bad)
+
     def test_lite_change_stages_all_singles_and_rejects_corruption(self):
         before, manifest = b.read(b.OUT)
         candidate = dict(before)
@@ -481,6 +503,14 @@ class Updates(unittest.TestCase):
             ):
                 b.main()
             self.assertEqual(b.read(stage)[0], candidate)
+            stats = (stage / "README.md").read_text()
+            for key in b.CONFIGS:
+                count = manifest["outputs"][key]["rules"]
+                name = Path(key).stem
+                self.assertIn(f"<!--count:{name}.total-->{count:,}", stats)
+            self.assertEqual(
+                b.counted_readme(before, stats), (b.ROOT / "README.md").read_text()
+            )
             (stage / "single/claude.conf").write_bytes(b"corrupt")
             with self.assertRaisesRegex(ValueError, "corrupt single/claude"):
                 b.read(stage)

@@ -520,6 +520,44 @@ def read(directory):
     return files, manifest
 
 
+def counted_readme(files, template):
+    """Replace only marked numbers. Count active [Rule] rows, not comments or hosts."""
+    counts = {}
+    manifest = json.loads(files["manifest.json"])
+    for profile in PROFILES:
+        key = profile + ".conf"
+        text = files[key].decode().split("[Rule]\n", 1)[1]
+        total = len(rows(text))
+        check(total == manifest["outputs"][key]["rules"], "wrong rule count " + key)
+        name = profile.removeprefix("single/")
+        counts[name + ".total"] = total
+        counts[name + ".p0"] = len(section(text, "P0"))
+        if profile in NAMES:
+            counts[name + ".ads"] = len(section(text, "Advertising"))
+            counts[name + ".cn"] = sum(
+                len(section(text, label))
+                for label in ("cn/media", "cn/hosts", "cn/products")
+            )
+            counts[name + ".other"] = sum(
+                len(section(text, label))
+                for label in ("local", "overseas", "cn/local", "fallback")
+            )
+            check(
+                sum(counts[name + "." + k] for k in ("p0", "cn", "ads", "other"))
+                == total,
+                "unclassified or duplicate rules " + key,
+            )
+
+    def number(match):
+        key = match[2]
+        check(key in counts, "unknown or duplicate README counter " + key)
+        return match[1] + format(counts.pop(key), ",")
+
+    result = re.sub(r"(<!--count:([a-z0-9.]+)-->)[0-9][0-9,]*", number, template)
+    check(not counts, "missing README counters " + str(sorted(counts)))
+    return result
+
+
 def plan(directory, raw, lock):
     before, manifest = read(directory)
     files = generate(raw, lock)
@@ -558,6 +596,9 @@ def main():
                 for k, v in files.items():
                     (stage / k).write_bytes(v)
                 check(read(stage)[0] == files, "staging error")
+                (stage / "README.md").write_text(
+                    counted_readme(files, (ROOT / "README.md").read_text())
+                )
                 os.rename(stage, args.out)
             print("Ready:", args.out)
     else:
