@@ -123,7 +123,7 @@
 
 [![上游规则来源与构建流程](assets/upstreams.svg)](assets/upstreams.svg)
 
-[每日构建工作流](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/actions/workflows/v2-daily.yml)会在北京时间每天 **10:17** 自动拉取上游最新提交并重新构建，通过全部回归测试且内容有变化时自动发布新版配置、[构建清单](v2/beta/manifest.json)及本页规则数。五项[专项清单](v2/beta/lists/)和[基础模板](policy/base.conf.in)由人工审核维护。
+[每日构建工作流](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/actions/workflows/v2-daily.yml)会自动拉取上游最新提交并重新构建，通过全部回归测试且内容有变化时自动发布新版配置、[构建清单](v2/beta/manifest.json)及本页规则数。五项[专项清单](v2/beta/lists/)和[基础模板](policy/base.conf.in)由人工审核维护。
 
 <details>
 <summary>查看上游来源与筛选方式</summary>
