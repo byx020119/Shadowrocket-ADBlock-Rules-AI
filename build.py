@@ -6,14 +6,14 @@ from string import Template
 from sources import check, digest, load
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "v2/beta"
+OUT = ROOT
 POLICY = ROOT / "policy"
 NAMES = ("standard", "lite")
 SERVICES = ("siri2", "siri3", "muse", "telegram", "claude")
 PROFILES = NAMES + tuple("single/" + name for name in SERVICES)
 CONFIGS = tuple(name + ".conf" for name in PROFILES)
 FILES = CONFIGS + ("manifest.json",)
-P0 = "10189dc584cf94511b76b59a704f1575a211a8b21fd895b8e2612dc5da9ec724"
+P0 = "9797a5a2c14bc41ea8295e5740b826cdf7e7a83c3140f529e29f6c44590314de"
 FAMILIES = re.compile(
     r"(?:api|app|img|image|pic|video|vod|static|live|media|music|file|res|cache|assets)\.(?:com|net|org)"
 )
@@ -53,9 +53,12 @@ def service_rules(service="all"):
     check(digest(data) == P0, "P0 changed, explicit review required")
     parts = [rows((path / (n + ".list")).read_text()) for n in SERVICES]
     check(
-        [len(p) for p in parts] == [21, 32, 33, 10, 60] and parts[1][:21] == parts[0],
+        [len(p) for p in parts] == [21, 32, 33, 10, 60]
+        and set(parts[0]) <= set(parts[1]),
         "service inheritance",
     )
+    # Keep the V1 list files intact and preserve the V2 Siri inheritance order.
+    parts[1] = list(dict.fromkeys(parts[0] + parts[1]))
     allrows = list(dict.fromkeys(r for p in parts for r in p))
     check(allrows == rows(data.decode()), "individual P0 list drift")
     selected = allrows if service == "all" else parts[SERVICES.index(service)]

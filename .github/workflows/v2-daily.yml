@@ -1,0 +1,103 @@
+name: V2 daily refresh
+on:
+  schedule:
+    - cron: '17 2 * * *' # 10:17 Asia/Shanghai
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish validated changes to main and v2
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+concurrency:
+  group: subscription-releases
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >-
+      github.repository == 'byx020119/Shadowrocket-ADBlock-Rules-AI' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || vars.V2_PAUSED != 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      base: ${{ steps.generate.outputs.base }}
+      mirror: ${{ steps.generate.outputs.mirror }}
+      digest: ${{ steps.generate.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: v2
+          path: compatibility
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Rebuild from upstreams and test all subscriptions
+        id: generate
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "mirror=$(git -C compatibility rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          candidate="$RUNNER_TEMP/subscriptions"
+          python -B build.py update --cache "$RUNNER_TEMP/inputs" --out "$candidate" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [[ -d "$candidate" ]]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          else
+            mkdir -p "$candidate/single"
+            cp standard.conf lite.conf manifest.json README.md "$candidate/"
+            cp single/{claude,muse,siri2,siri3,telegram}.conf "$candidate/single/"
+          fi
+          CHECK_DIR="$candidate" python -B -m unittest discover -s tests -v
+          digest=$(bash scripts/publish.sh v2 digest "$candidate")
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - if: github.event_name == 'schedule' || inputs.publish
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: subscriptions
+          path: ${{ runner.temp }}/subscriptions/
+          if-no-files-found: error
+          retention-days: 14
+      - if: steps.generate.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: inputs
+          path: ${{ runner.temp }}/inputs/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: build
+    if: >-
+      vars.V2_PAUSED != 'true' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' && inputs.publish))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: subscriptions
+          path: ${{ runner.temp }}/validated
+      - name: Publish both subscription paths atomically
+        env:
+          BASE: ${{ needs.build.outputs.base }}
+          MIRROR_BASE: ${{ needs.build.outputs.mirror }}
+          EXPECTED: ${{ needs.build.outputs.digest }}
+          TOKEN: ${{ github.token }}
+        run: bash scripts/publish.sh v2

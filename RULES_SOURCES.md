@@ -4,13 +4,13 @@
 
 | 专项 | 人工维护的规则 | 单项完整配置 |
 | --- | --- | --- |
-| Claude / Claude Code | [claude.list](v2/beta/lists/claude.list) | [claude.conf](v2/beta/single/claude.conf) |
-| Meta Muse | [muse.list](v2/beta/lists/muse.list) | [muse.conf](v2/beta/single/muse.conf) |
-| 二代 Siri / Apple Intelligence | [siri2.list](v2/beta/lists/siri2.list) | [siri2.conf](v2/beta/single/siri2.conf) |
-| 三代 Siri AI（含二代） | [siri3.list](v2/beta/lists/siri3.list) | [siri3.conf](v2/beta/single/siri3.conf) |
-| Telegram 推送 | [telegram.list](v2/beta/lists/telegram.list) | [telegram.conf](v2/beta/single/telegram.conf) |
+| Claude / Claude Code | [claude.list](lists/claude.list) | [claude.conf](single/claude.conf) |
+| Meta Muse | [muse.list](lists/muse.list) | [muse.conf](single/muse.conf) |
+| 二代 Siri / Apple Intelligence | [siri2.list](lists/siri2.list) | [siri2.conf](single/siri2.conf) |
+| 三代 Siri AI（含二代） | [siri3.list](lists/siri3.list) | [siri3.conf](single/siri3.conf) |
+| Telegram 推送 | [telegram.list](lists/telegram.list) | [telegram.conf](single/telegram.conf) |
 
-[全部专项](v2/beta/lists/all.list) · [扫码或复制订阅地址](README.md#扫码导入) · [国内白名单与广告上游](README.md#规则上游与维护)
+[全部专项](lists/all.list) · [扫码或复制订阅地址](README.md#扫码导入) · [国内白名单与广告上游](README.md#规则上游与维护)
 
 ---
 
@@ -150,10 +150,10 @@ V2 的 [DNS 设置](policy/base.conf.in)沿用以下安排。
 
 ## 整合与维护
 
-[all.list](v2/beta/lists/all.list) 按 Siri 2、Siri 3、Meta Muse、Telegram 推送、Claude 的顺序去重。Siri 3 包含 Siri 2 的条目，整合版只保留一次。Standard 和 Lite 均在必要的本地规则之后、广告和国内规则之前匹配全部专项。单项版只在这一段载入选定专项，其余规则与 Lite 一致。
+[all.list](lists/all.list) 按 Siri 2、Siri 3、Meta Muse、Telegram 推送、Claude 的顺序去重。Siri 3 包含 Siri 2 的条目，整合版只保留一次。Standard 和 Lite 均在必要的本地规则之后、广告和国内规则之前匹配全部专项。单项版只在这一段载入选定专项，其余规则与 Lite 一致。
 
 - 专项清单由维护者审核。调整时需同步维护各分项、合集、[构建校验](build.py)和[回归测试](tests/test_build.py)，并在此记录依据。
-- [每日任务](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/actions/workflows/v2-daily.yml)刷新国内与广告数据，只能发布两份整合配置、五份单项配置、[构建清单](v2/beta/manifest.json)和 README 的规则数量。上游无法直接增删专项规则。
-- V2 的 Johnshall 来源仅为 Standard 的广告后缀与 IPv4 拦截数据。完整来源、修改方式与许可见 [NOTICE](v2/beta/NOTICE)。
+- [每日任务](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/actions/workflows/v2-daily.yml)刷新国内与广告数据，只能发布两份整合配置、五份单项配置、[构建清单](manifest.json)和 README 的规则数量。上游无法直接增删专项规则。
+- V2 的 Johnshall 来源仅为 Standard 的广告后缀与 IPv4 拦截数据。完整来源、修改方式与许可见 [NOTICE](NOTICE)。
 
 欢迎通过 Issue 或 PR 提交遗漏域名、规则冲突和可公开的依据。请先移除账号、节点、令牌和个人日志。

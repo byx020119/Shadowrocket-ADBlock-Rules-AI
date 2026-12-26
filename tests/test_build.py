@@ -154,7 +154,8 @@ class Profiles(unittest.TestCase):
                     parts = row.split(",")
                     parts.insert(2, "PROXY")
                     expected.append(",".join(parts))
-                self.assertEqual(b.rows(block), expected)
+                self.assertCountEqual(b.rows(block), expected)
+                self.assertEqual(b.rows(block), b.service_rules(name))
                 self.assertEqual(
                     len(b.rows(s.split("[Rule]")[1])),
                     self.lock["outputs"][key]["rules"],
@@ -540,3 +541,24 @@ class Updates(unittest.TestCase):
                 (Path(tmp) / (key + "-" + v["revision"])).write_bytes(b"invalid")
             with self.assertRaises(ValueError):
                 load(tmp, lock, True)
+
+
+class Migration(unittest.TestCase):
+    def test_subscription_links_and_legacy_paths(self):
+        doc = (b.ROOT / "README.md").read_text()
+        base = "https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/"
+        for name in b.CONFIGS:
+            self.assertIn(base + name, doc)
+            self.assertTrue(
+                (b.ROOT / "assets/qr" / (Path(name).stem + ".png")).is_file()
+            )
+        for key in ("all", *b.SERVICES):
+            self.assertIn(base + "lists/" + key + ".list", doc)
+            path = b.ROOT / "configs" / ("sr_top500_whitelist_ad_" + key + ".conf")
+            rules = b.rows(
+                path.read_text().split("[Rule]")[1].split("[URL Rewrite]")[0]
+            )
+            self.assertEqual(rules[-1], "FINAL,PROXY")
+            self.assertEqual(rules.count("FINAL,PROXY"), 1)
+        self.assertNotIn("/v2/v2/beta/", doc)
+        self.assertTrue(doc.startswith("> [!NOTE]"))

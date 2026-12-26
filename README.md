@@ -1,3 +1,10 @@
+> [!NOTE]
+> **2026 年 12 月 26 日 · V2 已转为正式版，现由 `main` 发布。已有订阅无需重新扫码。**
+>
+> - **V1 用户**　原 `main/configs/` 订阅继续获取 V1 更新，`main/lists/` 纯规则地址保留。旧版说明见 [v1 经典版](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/v1)。想升级时再选用下方 V2 配置。
+> - **V2 测试用户**　原 `v2/v2/beta/` 下的 Standard、Lite、单项配置和纯规则继续同步正式版。已停更的 Routing 保留原文件。
+> - **新用户**　直接[扫码导入](#扫码导入)，推荐 Standard。配置不含代理节点。
+
 <p align="center">
   <img src="./assets/banner.jpg" alt="Shadowrocket-ADBlock-Rules-AI" width="100%" />
 </p>
@@ -8,11 +15,11 @@
 
 面向中国大陆网络环境的 Shadowrocket 分流与去广告配置
 
-[扫码导入](#扫码导入) · [单项与纯规则](#单独导入专项规则) · [分流与 DNS](#分流与-dns-设计) · [规则上游与维护](#规则上游与维护) · [规则来源](RULES_SOURCES.md) · [V1（main）](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/main)
+[扫码导入](#扫码导入) · [单项与纯规则](#单独导入专项规则) · [分流与 DNS](#分流与-dns-设计) · [规则上游与维护](#规则上游与维护) · [规则来源](RULES_SOURCES.md) · [V1 经典版](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/v1)
 
 </div>
 
-优先保障 **Claude / Claude Code、Meta Muse、Siri 2 / Siri 3、Telegram 推送** 稳定走代理，同时完整覆盖抖音、高德、微信等主流国内 App 与 CDN 直连。配置内置代理 DoH 与国内直连 DoH 分离，既防海外服务 DNS 泄漏，也不会让国内流量绕路。
+优先保障 **Claude / Claude Code、Meta Muse、Siri 2 / Siri 3、Telegram 推送** 稳定走代理，同时覆盖抖音、高德、微信等主流国内 App 与 CDN 直连。国内直连和代理查询分别配置 DoH。
 
 ---
 
@@ -27,12 +34,12 @@
   </tr>
   <tr>
     <td align="center">
-      <img src="v2/qr/standard.png" width="210" alt="Standard 订阅二维码" /><br />
-      <a href="https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/standard.conf">复制 Standard 订阅链接</a>
+      <img src="assets/qr/standard.png" width="210" alt="Standard 订阅二维码" /><br />
+      <a href="https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/standard.conf">复制 Standard 订阅链接</a>
     </td>
     <td align="center">
-      <img src="v2/qr/lite.png" width="210" alt="Lite 订阅二维码" /><br />
-      <a href="https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/lite.conf">复制 Lite 订阅链接</a>
+      <img src="assets/qr/lite.png" width="210" alt="Lite 订阅二维码" /><br />
+      <a href="https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lite.conf">复制 Lite 订阅链接</a>
     </td>
   </tr>
   <tr>
@@ -41,7 +48,7 @@
   </tr>
 </table>
 
-两档共用同一套专项代理、国内白名单和 DNS 设置，仅广告过滤范围不同，下方规则数量随[每日构建](v2/beta/manifest.json)自动更新：
+两档共用同一套专项代理、国内白名单和 DNS 设置，仅广告过滤范围不同，下方规则数量随[每日构建](manifest.json)自动更新：
 
 | 规则构成 | Standard 标准版 | Lite 轻量版 |
 | :--- | ---: | ---: |
@@ -51,21 +58,21 @@
 | 本地、海外例外与兜底 | <!--count:standard.other-->64 | <!--count:lite.other-->64 |
 | **总计** | **<!--count:standard.total-->64,561** | **<!--count:lite.total-->4,590** |
 
-> **开启自动更新**：导入远程配置后，在 Shadowrocket「设置 → 自动更新 → 配置」中打开自动后台更新（间隔选 1 天），并保持系统「后台 App 刷新」开启即可自动同步新版。原有 V2 订阅可直接刷新原地址，V1 用户可继续使用 [main 分支](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/main)。
+> **开启自动更新**：导入远程配置后，在 Shadowrocket「设置 → 自动更新 → 配置」中打开自动后台更新（间隔选 1 天），并保持系统「后台 App 刷新」开启即可自动同步新版。原有 V2 订阅可直接刷新原地址，V1 用户可继续使用 [v1 分支](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/v1)。
 
 ---
 
 ## 单独导入专项规则
 
-上方的整合版已经内置全部五项规则。如果你只需要其中某一项，可以导入下表的**单项完整配置**（与 Lite 相同的分流与 DNS，只开启所选专项）；如果你想保留自己的 Shadowrocket 配置，复制右侧的 `.list` 直链，在现有配置的「规则」里添加 `RULE-SET`（策略选 `PROXY`）并排在广告和国内直连之前即可，也可以直接引用全量合集 [all.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/lists/all.list)。
+上方的整合版已经内置全部五项规则。如果你只需要其中某一项，可以导入下表的**单项完整配置**（与 Lite 相同的分流与 DNS，只开启所选专项）；如果你想保留自己的 Shadowrocket 配置，复制右侧的 `.list` 直链，在现有配置的「规则」里添加 `RULE-SET`（策略选 `PROXY`）并排在广告和国内直连之前即可，也可以直接引用全量合集 [all.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/all.list)。
 
 | 专项 | 覆盖范围 | 单项完整配置 | 纯规则（`RULE-SET`） |
 | :--- | :--- | :--- | :--- |
-| **Claude / Claude Code** | Anthropic、登录认证、API 与开发工具 | [claude.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/claude.conf)（<!--count:claude.total-->4,515 条） | [claude.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/lists/claude.list)（<!--count:claude.p0-->60 条） |
-| **Meta Muse** | Muse、Meta AI、账号与相关后端 | [muse.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/muse.conf)（<!--count:muse.total-->4,488 条） | [muse.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/lists/muse.list)（<!--count:muse.p0-->33 条） |
-| **二代 Siri** | Apple Intelligence、PCC 与 ChatGPT 扩展 | [siri2.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/siri2.conf)（<!--count:siri2.total-->4,476 条） | [siri2.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/lists/siri2.list)（<!--count:siri2.p0-->21 条） |
-| **三代 Siri** | 包含二代，补充新版 Siri AI 云端接入点 | [siri3.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/siri3.conf)（<!--count:siri3.total-->4,487 条） | [siri3.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/lists/siri3.list)（<!--count:siri3.p0-->32 条） |
-| **Telegram 推送** | Apple 推送服务 APNs 域名与网段 | [telegram.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/telegram.conf)（<!--count:telegram.total-->4,465 条） | [telegram.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/lists/telegram.list)（<!--count:telegram.p0-->10 条） |
+| **Claude / Claude Code** | Anthropic、登录认证、API 与开发工具 | [claude.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/claude.conf)（<!--count:claude.total-->4,515 条） | [claude.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/claude.list)（<!--count:claude.p0-->60 条） |
+| **Meta Muse** | Muse、Meta AI、账号与相关后端 | [muse.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/muse.conf)（<!--count:muse.total-->4,488 条） | [muse.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/muse.list)（<!--count:muse.p0-->33 条） |
+| **二代 Siri** | Apple Intelligence、PCC 与 ChatGPT 扩展 | [siri2.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/siri2.conf)（<!--count:siri2.total-->4,476 条） | [siri2.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/siri2.list)（<!--count:siri2.p0-->21 条） |
+| **三代 Siri** | 包含二代，补充新版 Siri AI 云端接入点 | [siri3.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/siri3.conf)（<!--count:siri3.total-->4,487 条） | [siri3.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/siri3.list)（<!--count:siri3.p0-->32 条） |
+| **Telegram 推送** | Apple 推送服务 APNs 域名与网段 | [telegram.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/telegram.conf)（<!--count:telegram.total-->4,465 条） | [telegram.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/telegram.list)（<!--count:telegram.p0-->10 条） |
 
 <details>
 <summary>展开单项配置二维码</summary>
@@ -74,26 +81,26 @@
 <table>
   <tr>
     <td align="center">
-      <img src="v2/qr/claude.png" width="170" alt="Claude / Claude Code 单项配置二维码" /><br />
-      <a href="https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/claude.conf">Claude / Claude Code</a>
+      <img src="assets/qr/claude.png" width="170" alt="Claude / Claude Code 单项配置二维码" /><br />
+      <a href="https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/claude.conf">Claude / Claude Code</a>
     </td>
     <td align="center">
-      <img src="v2/qr/muse.png" width="170" alt="Meta Muse 单项配置二维码" /><br />
-      <a href="https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/muse.conf">Meta Muse</a>
+      <img src="assets/qr/muse.png" width="170" alt="Meta Muse 单项配置二维码" /><br />
+      <a href="https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/muse.conf">Meta Muse</a>
     </td>
     <td align="center">
-      <img src="v2/qr/siri2.png" width="170" alt="二代 Siri 单项配置二维码" /><br />
-      <a href="https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/siri2.conf">二代 Siri</a>
+      <img src="assets/qr/siri2.png" width="170" alt="二代 Siri 单项配置二维码" /><br />
+      <a href="https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/siri2.conf">二代 Siri</a>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="v2/qr/siri3.png" width="170" alt="三代 Siri 单项配置二维码" /><br />
-      <a href="https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/siri3.conf">三代 Siri</a>
+      <img src="assets/qr/siri3.png" width="170" alt="三代 Siri 单项配置二维码" /><br />
+      <a href="https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/siri3.conf">三代 Siri</a>
     </td>
     <td align="center">
-      <img src="v2/qr/telegram.png" width="170" alt="Telegram 推送 单项配置二维码" /><br />
-      <a href="https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v2/v2/beta/single/telegram.conf">Telegram 推送</a>
+      <img src="assets/qr/telegram.png" width="170" alt="Telegram 推送 单项配置二维码" /><br />
+      <a href="https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/telegram.conf">Telegram 推送</a>
     </td>
     <td></td>
   </tr>
@@ -111,7 +118,7 @@
 本地与私网直连 → 专项代理（P0） → 广告拦截 → 海外例外 → 国内业务与基础服务 → GEOIP,CN,DIRECT → FINAL,PROXY
 ```
 
-- **双层 DoH 防泄漏**：命中直连白名单的国内域名走阿里和腾讯 DoH；其余域名默认走 Cloudflare、备用走 Google 经代理查询，避免海外 AI 服务的长尾域名泄露到本地 DNS（完整配置见 [policy/base.conf.in](policy/base.conf.in)）。
+- **DNS 分流**　直连域名使用阿里和腾讯 DoH。默认 Cloudflare 和备用 Google 均配置为经代理查询。显式代理的域名也可能由节点解析（完整配置见 [policy/base.conf.in](policy/base.conf.in)）。
 - **专项最高优先级**：五项专项规则排在广告和国内规则之前，不会受上游广告列表或国内白名单变动影响。
 - **克制的国内白名单**：由 [policy/cn.toml](policy/cn.toml) 控制准入，新增后缀须同时通过 `felixonmars` 与 `v2fly` 双源核验。对于正常业务与广告共用父域的站点（如虎扑等），只收录精确根域名，不连带放行广告子域。
 - **Telegram 推送与 Apple Watch**：导入配置后即可正常接收锁屏通知，**无需**开启 Shadowrocket 的「包括所有网络」和「包括 APNs」——开启「包括所有网络」容易引起 Apple Watch 断网，保持关闭即可。
@@ -123,7 +130,7 @@
 
 [![上游规则来源与构建流程](assets/upstreams.svg)](assets/upstreams.svg)
 
-[每日构建工作流](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/actions/workflows/v2-daily.yml)会自动拉取上游最新提交并重新构建，通过全部回归测试且内容有变化时自动发布新版配置、[构建清单](v2/beta/manifest.json)及本页规则数。五项[专项清单](v2/beta/lists/)和[基础模板](policy/base.conf.in)由人工审核维护。
+[每日构建工作流](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/actions/workflows/v2-daily.yml)会自动拉取上游最新提交并重新构建，通过全部回归测试且内容有变化时自动发布新版配置、[构建清单](manifest.json)及本页规则数。五项[专项清单](lists/)和[基础模板](policy/base.conf.in)由人工审核维护。
 
 <details>
 <summary>查看上游来源与筛选方式</summary>
@@ -152,7 +159,7 @@ python3 -B build.py offline                       # 使用本地缓存离线重�
 python3 -B build.py update --out .cache/candidate # 拉取最新上游并生成候选产物
 ```
 
-需要暂停定时发布时，将仓库变量 `V2_PAUSED` 设为 `true` 即可（手动触发工作流仍可运行检查，勾选 `publish` 后发布）。
+V2 更新同步到 `v2` 兼容分支。[V1 更新](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/actions/workflows/daily-update.yml)同步到 `main/configs/`。仓库变量 `V2_PAUSED` 和 `V1_PAUSED` 分别控制暂停。设为 `true` 后仅允许手动检查。未暂停时，手动触发默认只检查，勾选 `publish` 后发布。
 
 </details>
 
@@ -166,4 +173,4 @@ python3 -B build.py update --out .cache/candidate # 拉取最新上游并生成�
 - **Meta Muse 参考**：[juner922/muse-loon-rules](https://github.com/juner922/muse-loon-rules)、[mahdi-salmanzade/meta-muse-teardown](https://github.com/mahdi-salmanzade/meta-muse-teardown)、[VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules)
 - **Siri / Apple Intelligence 参考**：[ma-wenqian/ai-proxy-rules](https://github.com/ma-wenqian/ai-proxy-rules)、[iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules)、[LingJingMaster/Shadowrocket-Rules](https://github.com/LingJingMaster/Shadowrocket-Rules)、[Accademia/Additional_Rule_For_Clash](https://github.com/Accademia/Additional_Rule_For_Clash)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)、[Hawaiine/mihomo-rules](https://github.com/Hawaiine/mihomo-rules)、[BrownieCoder/SiriAI-RouteKit](https://github.com/BrownieCoder/SiriAI-RouteKit)
 
-更多专项文档、社区帖子与实测出处见 [RULES_SOURCES.md](RULES_SOURCES.md)；完整上游提交、SHA-256 与许可信息见 [manifest.json](v2/beta/manifest.json)、[NOTICE](v2/beta/NOTICE) 与 [LICENSE](LICENSE)。
+更多专项文档、社区帖子与实测出处见 [RULES_SOURCES.md](RULES_SOURCES.md)；完整上游提交、SHA-256 与许可信息见 [manifest.json](manifest.json)、[NOTICE](NOTICE) 与 [LICENSE](LICENSE)。
