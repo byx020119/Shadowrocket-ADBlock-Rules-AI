@@ -3,8 +3,8 @@
     "anti": {
       "path": "anti-ad-surge.txt",
       "repo": "privacy-protection-tools/anti-AD",
-      "revision": "568fffbc73977d66a78767d534364bc83240f569",
-      "sha256": "fd3daf0b73296b0ca42af90993b5eea452cdb80a3912daa000b72fd04ea58e2b"
+      "revision": "87ecaab199af369ead068829dae9f2e950e86365",
+      "sha256": "49dc503e3aad7570e71a3d5d530f0d4a50024d40c64d6b8add98ef805abd1328"
     },
     "awa": {
       "path": "Filters/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list",
@@ -21,14 +21,14 @@
     "johnshall": {
       "path": "sr_ad_only.conf",
       "repo": "Johnshall/Shadowrocket-ADBlock-Rules-Forever",
-      "revision": "c2d1b75f8ea1a84a7ba700076d5b16444ac53a99",
-      "sha256": "bbae7f87ab8dfe21a5cc4aa8a508770b7d548fe25beb1c251e7b2ce19c0bc905"
+      "revision": "78acf970e8eb8aaa100477701660b3285f93f278",
+      "sha256": "e2e938b33803b67e03a32333afc91acf8d88282d3b1ecdbb6741704e8ec963e0"
     },
     "v2fly": {
       "path": "data/",
       "repo": "v2fly/domain-list-community",
-      "revision": "917468fbb21e051cbb6402a8a8fd6ae9a65ebf04",
-      "sha256": "f9b3cae479a9d287a5db0a805c89ae07001cad1295e731b7e32bc41177b9880d"
+      "revision": "2c22408bf551d648cad456c14499ca7a508e8952",
+      "sha256": "0c0ce927883005d03832c54edba7fdf1d4376b3fcf0578d69d4891bd200dceaf"
     }
   },
   "outputs": {
@@ -63,9 +63,9 @@
       "sha256": "befdd5e10a5ac9b5fd001295a2b80f45bb05fe2c8577fe3e7526a58800683f65"
     },
     "standard.conf": {
-      "bytes": 2528915,
-      "rules": 64561,
-      "sha256": "739a46ee8da83c1741efe7edd0cc1829e78ea28b3ff50c2bcaba2dfd1cf96ab2"
+      "bytes": 2543298,
+      "rules": 64915,
+      "sha256": "d581dd3b2047720aebc8a39e0527187df573fdf0fda38ff255630c4f243a77cd"
     }
   },
   "stats": {
@@ -151,7 +151,7 @@
     ],
     "standard_exact": 524,
     "standard_net": 108,
-    "standard_suffix": 59975,
+    "standard_suffix": 60329,
     "vetoed": [
       "doudou.com",
       "mcbaas.work",
