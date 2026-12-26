@@ -1,9 +1,9 @@
 > [!NOTE]
-> **2026 年 12 月 26 日 · V2 已转为正式版，现由 `main` 发布。已有订阅无需重新扫码。**
+> **2026 年 12 月 26 日 · V2 已转为正式版，现由 `main` 发布，已有订阅无需重新扫码。**
 >
-> - **V1 用户**　原 `main/configs/` 订阅继续获取 V1 更新，`main/lists/` 纯规则地址保留。旧版说明见 [v1 经典版](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/v1)。想升级时再选用下方 V2 配置。
-> - **V2 测试用户**　原 `v2/v2/beta/` 下的 Standard、Lite、单项配置和纯规则继续同步正式版。已停更的 Routing 保留原文件。
-> - **新用户**　直接[扫码导入](#扫码导入)，推荐 Standard。配置不含代理节点。
+> - **V1 用户**：原 `main/configs/` 订阅继续获取 V1 更新，`main/lists/` 纯规则地址保留。旧版说明见 [v1 经典版](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/v1)，想升级时再选用下方 V2 配置。
+> - **V2 测试用户**：原 `v2/v2/beta/` 下的 Standard、Lite、单项配置和纯规则继续同步正式版；已停更的 Routing 保留原文件。
+> - **新用户**：直接[扫码导入](#扫码导入)，推荐 Standard（配置不含代理节点）。
 
 <p align="center">
   <img src="./assets/banner.jpg" alt="Shadowrocket-ADBlock-Rules-AI" width="100%" />
@@ -19,7 +19,7 @@
 
 </div>
 
-优先保障 **Claude / Claude Code、Meta Muse、Siri 2 / Siri 3、Telegram 推送** 稳定走代理，同时覆盖抖音、高德、微信等主流国内 App 与 CDN 直连。国内直连和代理查询分别配置 DoH。
+优先保障 **Claude / Claude Code、Meta Muse、Siri 2 / Siri 3、Telegram 推送** 稳定走代理，同时完整覆盖抖音、高德、微信等主流国内 App 与 CDN 直连。配置内置国内直连与代理分流 DoH，兼顾国内访问速度和海外服务防泄漏。
 
 ---
 
@@ -118,7 +118,7 @@
 本地与私网直连 → 专项代理（P0） → 广告拦截 → 海外例外 → 国内业务与基础服务 → GEOIP,CN,DIRECT → FINAL,PROXY
 ```
 
-- **DNS 分流**　直连域名使用阿里和腾讯 DoH。默认 Cloudflare 和备用 Google 均配置为经代理查询。显式代理的域名也可能由节点解析（完整配置见 [policy/base.conf.in](policy/base.conf.in)）。
+- **双层 DoH 分流**：命中直连白名单的国内域名走阿里和腾讯 DoH；其余域名默认走 Cloudflare、备用走 Google 经代理查询，避免海外 AI 服务的相关域名走本地 DNS 解析（完整配置见 [policy/base.conf.in](policy/base.conf.in)）。
 - **专项最高优先级**：五项专项规则排在广告和国内规则之前，不会受上游广告列表或国内白名单变动影响。
 - **克制的国内白名单**：由 [policy/cn.toml](policy/cn.toml) 控制准入，新增后缀须同时通过 `felixonmars` 与 `v2fly` 双源核验。对于正常业务与广告共用父域的站点（如虎扑等），只收录精确根域名，不连带放行广告子域。
 - **Telegram 推送与 Apple Watch**：导入配置后即可正常接收锁屏通知，**无需**开启 Shadowrocket 的「包括所有网络」和「包括 APNs」——开启「包括所有网络」容易引起 Apple Watch 断网，保持关闭即可。
@@ -159,7 +159,7 @@ python3 -B build.py offline                       # 使用本地缓存离线重�
 python3 -B build.py update --out .cache/candidate # 拉取最新上游并生成候选产物
 ```
 
-V2 更新同步到 `v2` 兼容分支。[V1 更新](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/actions/workflows/daily-update.yml)同步到 `main/configs/`。仓库变量 `V2_PAUSED` 和 `V1_PAUSED` 分别控制暂停。设为 `true` 后仅允许手动检查。未暂停时，手动触发默认只检查，勾选 `publish` 后发布。
+V2 构建会同步推送到 `v2` 兼容分支，[V1 构建](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/actions/workflows/daily-update.yml)会同步更新 `main/configs/` 和 `v1` 分支。如需暂停对应版本的自动发布，将仓库变量 `V2_PAUSED` 或 `V1_PAUSED` 设为 `true` 即可（未暂停时手动触发工作流默认仅运行检查，勾选 `publish` 后才会发布）。
 
 </details>
 
