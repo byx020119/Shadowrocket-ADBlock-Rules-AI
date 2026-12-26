@@ -1,3 +1,6 @@
+> [!NOTE]
+> **V1 经典版**　原 `main/configs/` 订阅继续同步本分支，无需重新扫码。新用户推荐 [V2 正式版](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/main#扫码导入)。
+
 <p align="center">
   <img src="./assets/banner.jpg" alt="Shadowrocket-ADBlock-Rules-AI" width="100%" />
 </p>
@@ -13,12 +16,12 @@
 
 | 服务 / 模块 | 说明 | 纯规则集（`RULE-SET`） |
 | :--- | :--- | :--- |
-| **二代 Siri** | Apple Intelligence / ChatGPT 扩展 / Private Cloud Compute | [`siri2.list`](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/siri2.list) |
-| **三代 Siri AI** | iOS 27 Siri AI（含二代域名与新增接入点） | [`siri3.list`](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/siri3.list) |
-| **Meta Muse** | Meta Muse 专用后端与 Meta AI 相关域名 | [`muse.list`](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/muse.list) |
-| **Claude** | Anthropic / Claude 与 Claude Code | [`claude.list`](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/claude.list) |
-| **Telegram 推送** | Telegram APNs 推送分流优化 | [`telegram.list`](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/telegram.list) |
-| **全部整合** | 以上全部规则合集（推荐） | [`all.list`](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/all.list) |
+| **二代 Siri** | Apple Intelligence / ChatGPT 扩展 / Private Cloud Compute | [`siri2.list`](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v1/lists/siri2.list) |
+| **三代 Siri AI** | iOS 27 Siri AI（含二代域名与新增接入点） | [`siri3.list`](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v1/lists/siri3.list) |
+| **Meta Muse** | Meta Muse 专用后端与 Meta AI 相关域名 | [`muse.list`](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v1/lists/muse.list) |
+| **Claude** | Anthropic / Claude 与 Claude Code | [`claude.list`](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v1/lists/claude.list) |
+| **Telegram 推送** | Telegram APNs 推送分流优化 | [`telegram.list`](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v1/lists/telegram.list) |
+| **全部整合** | 以上全部规则合集（推荐） | [`all.list`](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v1/lists/all.list) |
 
 > 已有自用 Shadowrocket / Surge / Loon 配置的用户，可直接复制上表右侧的 `.list` 直链按需引用；新手建议直接导入下方的整合 `.conf` 配置。
 
@@ -35,11 +38,11 @@
 包含上表全部规则，一次导入即可覆盖所有已收录服务：
 
 ```text
-https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/configs/sr_top500_whitelist_ad_all.conf
+https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v1/configs/sr_top500_whitelist_ad_all.conf
 ```
 
 <p align="center">
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=12&data=https%3A%2F%2Fraw.githubusercontent.com%2Fbyx020119%2FShadowrocket-ADBlock-Rules-AI%2Fmain%2Fconfigs%2Fsr_top500_whitelist_ad_all.conf" width="280" alt="All Config QR" />
+  <img src="assets/qr/all.png" width="280" alt="All Config QR" />
 </p>
 
 **导入方式**：打开 Shadowrocket → 底部「配置」→ 右上角 **+** → 粘贴上方链接（或直接扫码）→ 点击下载后的配置 → **使用配置**。
@@ -67,51 +70,51 @@ https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/c
 ### Meta Muse
 
 ```text
-https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/configs/sr_top500_whitelist_ad_muse.conf
+https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v1/configs/sr_top500_whitelist_ad_muse.conf
 ```
 
 <p align="center">
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=https%3A%2F%2Fraw.githubusercontent.com%2Fbyx020119%2FShadowrocket-ADBlock-Rules-AI%2Fmain%2Fconfigs%2Fsr_top500_whitelist_ad_muse.conf" width="220" alt="Muse QR" />
+  <img src="assets/qr/muse.png" width="220" alt="Muse QR" />
 </p>
 
 ### 二代 Siri（Apple Intelligence / ChatGPT）
 
 ```text
-https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/configs/sr_top500_whitelist_ad_siri2.conf
+https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v1/configs/sr_top500_whitelist_ad_siri2.conf
 ```
 
 <p align="center">
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=https%3A%2F%2Fraw.githubusercontent.com%2Fbyx020119%2FShadowrocket-ADBlock-Rules-AI%2Fmain%2Fconfigs%2Fsr_top500_whitelist_ad_siri2.conf" width="220" alt="Siri 2 QR" />
+  <img src="assets/qr/siri2.png" width="220" alt="Siri 2 QR" />
 </p>
 
 ### 三代 Siri（iOS 27 Siri AI）
 
 ```text
-https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/configs/sr_top500_whitelist_ad_siri3.conf
+https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v1/configs/sr_top500_whitelist_ad_siri3.conf
 ```
 
 <p align="center">
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=https%3A%2F%2Fraw.githubusercontent.com%2Fbyx020119%2FShadowrocket-ADBlock-Rules-AI%2Fmain%2Fconfigs%2Fsr_top500_whitelist_ad_siri3.conf" width="220" alt="Siri 3 QR" />
+  <img src="assets/qr/siri3.png" width="220" alt="Siri 3 QR" />
 </p>
 
 ### Telegram 推送
 
 ```text
-https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/configs/sr_top500_whitelist_ad_telegram.conf
+https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v1/configs/sr_top500_whitelist_ad_telegram.conf
 ```
 
 <p align="center">
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=https%3A%2F%2Fraw.githubusercontent.com%2Fbyx020119%2FShadowrocket-ADBlock-Rules-AI%2Fmain%2Fconfigs%2Fsr_top500_whitelist_ad_telegram.conf" width="220" alt="Telegram QR" />
+  <img src="assets/qr/telegram.png" width="220" alt="Telegram QR" />
 </p>
 
 ### Claude / Anthropic
 
 ```text
-https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/configs/sr_top500_whitelist_ad_claude.conf
+https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/v1/configs/sr_top500_whitelist_ad_claude.conf
 ```
 
 <p align="center">
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=https%3A%2F%2Fraw.githubusercontent.com%2Fbyx020119%2FShadowrocket-ADBlock-Rules-AI%2Fmain%2Fconfigs%2Fsr_top500_whitelist_ad_claude.conf" width="220" alt="Claude QR" />
+  <img src="assets/qr/claude.png" width="220" alt="Claude QR" />
 </p>
 
 </details>

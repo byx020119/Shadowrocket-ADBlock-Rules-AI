@@ -152,8 +152,4 @@ Apple Intelligence + ChatGPT 扩展 / Private Cloud Compute 相关域名。
 
 ## 维护说明
 
-- 规则源文件（`lists/*.list`）手工维护
-- `scripts/patch_johnshall.py` 每日从 Johnshall 拉取最新基础配置并叠加各 `*.list`，输出到 `configs/`
-- GitHub Actions 每日定时运行，且在修改 `lists/` 或 `scripts/` 推送至 `main` 时自动触发重新生成并提交完整 `.conf` 文件
-
-如有新域名需要补充，欢迎提 Issue 或 PR。
+本分支保留 V1 构建脚本和专项规则。由 [main 的 V1 每日任务](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/actions/workflows/daily-update.yml)运行，校验后同步更新 `v1/configs/` 和原有的 `main/configs/` 订阅。
