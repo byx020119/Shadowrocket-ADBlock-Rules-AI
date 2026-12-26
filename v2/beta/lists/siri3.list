@@ -1,5 +1,6 @@
-# Siri 3 · Siri AI（含 Siri 2）
-# Shadowrocket RULE-SET / PROXY / V2 Beta
+# Siri 3 / iOS 27 Siri AI + Apple Intelligence / ChatGPT 扩展
+# 含二代核心域名，另加 iOS 27 Siri AI 云端接入点
+# Shadowrocket RULE-SET，策略走 PROXY（美国 / 新加坡）
 DOMAIN,guzzoni.apple.com
 DOMAIN-SUFFIX,smoot.apple.com
 DOMAIN,apple-relay.apple.com
@@ -17,11 +18,11 @@ DOMAIN-SUFFIX,mask.icloud.com
 DOMAIN-SUFFIX,mask-h2.icloud.com
 DOMAIN,mask-api.icloud.com
 DOMAIN,mask-api.fe.apple-dns.net
+DOMAIN,mask-api.fe2.apple-dns.net
 DOMAIN,mask-t.apple-dns.net
 DOMAIN-SUFFIX,mask.apple-dns.net
 DOMAIN,gateway.icloud.com
 DOMAIN-KEYWORD,apple-intelligence
-DOMAIN,mask-api.fe2.apple-dns.net
 DOMAIN,seed.siri.apple.com
 DOMAIN,seed-sequoia.siri.apple.com
 DOMAIN,seed-swallow.siri.apple.com

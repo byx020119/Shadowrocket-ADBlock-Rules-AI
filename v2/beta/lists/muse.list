@@ -1,5 +1,7 @@
-# Meta Muse / Meta AI
-# Shadowrocket RULE-SET / PROXY / V2 Beta
+# Meta Muse 个人 AI Agent
+# 不含 Siri 规则，单独使用
+# Shadowrocket RULE-SET，策略走 PROXY（美国 / 新加坡住宅优先）
+# 地区限制看出口 IP，机房 IP 容易被等待名单
 DOMAIN-SUFFIX,muse.ai
 DOMAIN-SUFFIX,museai.com
 DOMAIN-SUFFIX,meta.ai
@@ -26,6 +28,8 @@ DOMAIN-SUFFIX,whatsapp.com
 DOMAIN-SUFFIX,whatsapp.net
 DOMAIN,auth.meta.com
 DOMAIN,ep7.facebook.com
+
+# === Meta AI / Llama 通用（来自 VPSDance/ai-proxy-rules meta-ai.list） ===
 DOMAIN,ai.developer.meta.com
 DOMAIN,ai.meta.com
 DOMAIN,aidemos.meta.com

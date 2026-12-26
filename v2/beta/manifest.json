@@ -33,39 +33,39 @@
   },
   "outputs": {
     "lite.conf": {
-      "bytes": 155175,
+      "bytes": 155164,
       "rules": 4590,
-      "sha256": "fc3df4ac9b231456755e4854d38614094ffc2c0e0b3710c9e347dcf4f7a93a0b"
+      "sha256": "5ce94c77cbc11b3b195e75b73bd551ab1a88c819268b030aee93818d749f7eee"
     },
     "single/claude.conf": {
-      "bytes": 152428,
+      "bytes": 152417,
       "rules": 4515,
-      "sha256": "e31d4b0c524379bbd9e4f7c3072a14709f86a78a22e1b9047f0b94d57f1d3777"
+      "sha256": "45c4f754eb4f1c2ed2fa7aa9602859154f8b73b8c69b9152b1d79f5dceb59c14"
     },
     "single/muse.conf": {
-      "bytes": 151439,
+      "bytes": 151428,
       "rules": 4488,
-      "sha256": "56353765609c7d47cfef35ea3bc77d5a3ce189fe48740c2239cbfd06f7a98c6f"
+      "sha256": "be36e2433caa51b7a19f2aa671c73e0db91a101f64f17cb207ab1aa68f93452c"
     },
     "single/siri2.conf": {
-      "bytes": 151114,
+      "bytes": 151103,
       "rules": 4476,
-      "sha256": "b66cc4ebf090b54f4de20fdb67dca11ae466c92da6a713ec46d24f0715aef6ec"
+      "sha256": "767257141dc59f3a88b9c778424b464a242a8368df6fdae2386a251607fc99c4"
     },
     "single/siri3.conf": {
-      "bytes": 151517,
+      "bytes": 151506,
       "rules": 4487,
-      "sha256": "865ca8c07df2e648ee3d042c7c70a30358727b78757658020fe25a7e9fcb18d0"
+      "sha256": "2263867527710e1a5ff6c0429f353d9b0304eeeb622c69cf238ce775ae9d1553"
     },
     "single/telegram.conf": {
-      "bytes": 150720,
+      "bytes": 150709,
       "rules": 4465,
-      "sha256": "8422dbc44576f81a9746b6875e8231fef93348dfb8c77235ca8b272e4a022cc8"
+      "sha256": "befdd5e10a5ac9b5fd001295a2b80f45bb05fe2c8577fe3e7526a58800683f65"
     },
     "standard.conf": {
-      "bytes": 2528926,
+      "bytes": 2528915,
       "rules": 64561,
-      "sha256": "a8ecf1be2acdc22969b9fabf97d013a5ee0cd24d038998a60a2a0a2b79484277"
+      "sha256": "739a46ee8da83c1741efe7edd0cc1829e78ea28b3ff50c2bcaba2dfd1cf96ab2"
     }
   },
   "stats": {

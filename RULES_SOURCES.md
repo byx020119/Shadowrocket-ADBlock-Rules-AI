@@ -10,7 +10,7 @@
 | 三代 Siri AI（含二代） | [siri3.list](v2/beta/lists/siri3.list) | [siri3.conf](v2/beta/single/siri3.conf) |
 | Telegram 推送 | [telegram.list](v2/beta/lists/telegram.list) | [telegram.conf](v2/beta/single/telegram.conf) |
 
-[全部专项](v2/beta/lists/all.list) · [扫码或复制订阅地址](README.md#扫码导入) · [国内白名单与广告上游](README.md#规则上游与维护)
+[全部专项](v2/beta/lists/all.list) · [扫码或复制订阅地址](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/main#扫码导入) · [国内白名单与广告上游](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/main#规则上游与维护)
 
 ---
 
@@ -142,7 +142,7 @@ Apple Intelligence + ChatGPT 扩展 / Private Cloud Compute 相关域名。
 
 第三方登录、支付、监控服务和共享 IP 也可能被其他应用使用。它们来自社区规则和连接记录，官方要求只覆盖其中一部分。
 
-V2 的 [DNS 设置](policy/base.conf.in)沿用以下安排。
+V2 的 [DNS 设置](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/blob/main/policy/base.conf.in)沿用以下安排。
 - 直连使用阿里 + 腾讯 DNS（`dns.alidns.com`、`doh.pub`）
 - 默认使用 Cloudflare `1.1.1.1`，备用为 Google DNS，两者均带 `#proxy`。
 
@@ -152,7 +152,7 @@ V2 的 [DNS 设置](policy/base.conf.in)沿用以下安排。
 
 [all.list](v2/beta/lists/all.list) 按 Siri 2、Siri 3、Meta Muse、Telegram 推送、Claude 的顺序去重。Siri 3 包含 Siri 2 的条目，整合版只保留一次。Standard 和 Lite 均在必要的本地规则之后、广告和国内规则之前匹配全部专项。单项版只在这一段载入选定专项，其余规则与 Lite 一致。
 
-- 专项清单由维护者审核。调整时需同步维护各分项、合集、[构建校验](build.py)和[回归测试](tests/test_build.py)，并在此记录依据。
+- 专项清单由维护者审核。调整时需同步维护各分项、合集、[构建校验](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/blob/main/build.py)和[回归测试](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/blob/main/tests/test_build.py)，并在此记录依据。
 - [每日任务](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/actions/workflows/v2-daily.yml)刷新国内与广告数据，只能发布两份整合配置、五份单项配置、[构建清单](v2/beta/manifest.json)和 README 的规则数量。上游无法直接增删专项规则。
 - V2 的 Johnshall 来源仅为 Standard 的广告后缀与 IPv4 拦截数据。完整来源、修改方式与许可见 [NOTICE](v2/beta/NOTICE)。
 

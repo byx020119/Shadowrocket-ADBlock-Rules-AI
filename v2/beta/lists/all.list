@@ -1,5 +1,8 @@
-# All five services
-# Shadowrocket RULE-SET / PROXY / V2 Beta
+# 整合规则：Siri 2 + Siri 3 + Meta Muse + Telegram 推送 + Claude
+# 一次导入覆盖二代 Siri、三代 Siri AI、Meta Muse、Telegram APNs 推送、Claude / Anthropic
+# Shadowrocket RULE-SET，策略走 PROXY（美国 / 新加坡住宅优先）
+#
+# === Siri 2 / Apple Intelligence / ChatGPT 扩展 / Private Cloud Compute ===
 DOMAIN,guzzoni.apple.com
 DOMAIN-SUFFIX,smoot.apple.com
 DOMAIN,apple-relay.apple.com
@@ -21,6 +24,8 @@ DOMAIN,mask-t.apple-dns.net
 DOMAIN-SUFFIX,mask.apple-dns.net
 DOMAIN,gateway.icloud.com
 DOMAIN-KEYWORD,apple-intelligence
+#
+# === Siri 3 / iOS 27 Siri AI 新增接入点 ===
 DOMAIN,mask-api.fe2.apple-dns.net
 DOMAIN,seed.siri.apple.com
 DOMAIN,seed-sequoia.siri.apple.com
@@ -32,6 +37,8 @@ DOMAIN,probe.icloud.com
 DOMAIN,metrics.icloud.com
 DOMAIN,apple-carry-relay.cloudflare.com
 DOMAIN,apple-relay.akamaized.net
+#
+# === Meta Muse 个人 AI Agent ===
 DOMAIN-SUFFIX,muse.ai
 DOMAIN-SUFFIX,museai.com
 DOMAIN-SUFFIX,meta.ai
@@ -58,6 +65,8 @@ DOMAIN-SUFFIX,whatsapp.com
 DOMAIN-SUFFIX,whatsapp.net
 DOMAIN,auth.meta.com
 DOMAIN,ep7.facebook.com
+
+# === Meta AI / Llama 通用（来自 VPSDance/ai-proxy-rules meta-ai.list） ===
 DOMAIN,ai.developer.meta.com
 DOMAIN,ai.meta.com
 DOMAIN,aidemos.meta.com
@@ -65,6 +74,8 @@ DOMAIN,developer.meta.com
 DOMAIN,llama.developer.meta.com
 DOMAIN-SUFFIX,llama.com
 DOMAIN-SUFFIX,llamameta.net
+#
+# === Telegram 推送（APNs） ===
 DOMAIN-SUFFIX,push.apple.com
 IP-CIDR,17.249.0.0/16,no-resolve
 IP-CIDR,17.252.0.0/16,no-resolve
@@ -75,6 +86,8 @@ IP-CIDR6,2620:149:a44::/48,no-resolve
 IP-CIDR6,2403:300:a42::/48,no-resolve
 IP-CIDR6,2403:300:a51::/48,no-resolve
 IP-CIDR6,2a01:b740:a42::/48,no-resolve
+
+# === Claude / Anthropic ===
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
