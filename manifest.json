@@ -9,8 +9,8 @@
     "awa": {
       "path": "Filters/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list",
       "repo": "TG-Twilight/AWAvenue-Ads-Rule",
-      "revision": "b70d71b65b83e0c152641bb6bb4dcf5375e286b7",
-      "sha256": "714b173245738e0451b956654bea7d95e1d06c90bcc58c8233de3e19f94603b0"
+      "revision": "affa8a51bdbddd5e5a33083bc50e4425461ff851",
+      "sha256": "44c9ca947f1f683c8b1094cbe0362bec789e88f899961487a1a358fc55b9aa9c"
     },
     "felix": {
       "path": "accelerated-domains.china.conf",
@@ -21,8 +21,8 @@
     "johnshall": {
       "path": "sr_ad_only.conf",
       "repo": "Johnshall/Shadowrocket-ADBlock-Rules-Forever",
-      "revision": "78acf970e8eb8aaa100477701660b3285f93f278",
-      "sha256": "e2e938b33803b67e03a32333afc91acf8d88282d3b1ecdbb6741704e8ec963e0"
+      "revision": "216e663f478537c6598a9c232594998089c120f5",
+      "sha256": "f1a74cdcfc39086cfa1fa942b0a0ee62320cec08e1a2bafa3b2c9023fabe7ecc"
     },
     "v2fly": {
       "path": "data/",
@@ -33,39 +33,39 @@
   },
   "outputs": {
     "lite.conf": {
-      "bytes": 155164,
-      "rules": 4590,
-      "sha256": "5ce94c77cbc11b3b195e75b73bd551ab1a88c819268b030aee93818d749f7eee"
+      "bytes": 155415,
+      "rules": 4598,
+      "sha256": "39e1bd45f1c2fcb695c4861d6154f94b7f67477a7de829edeb47baf6778e48f1"
     },
     "single/claude.conf": {
-      "bytes": 152417,
-      "rules": 4515,
-      "sha256": "45c4f754eb4f1c2ed2fa7aa9602859154f8b73b8c69b9152b1d79f5dceb59c14"
+      "bytes": 152668,
+      "rules": 4523,
+      "sha256": "02395215c090d5846cb85afb916465efaf2d88838e4255406cbb968b584b7fa5"
     },
     "single/muse.conf": {
-      "bytes": 151428,
-      "rules": 4488,
-      "sha256": "be36e2433caa51b7a19f2aa671c73e0db91a101f64f17cb207ab1aa68f93452c"
+      "bytes": 151679,
+      "rules": 4496,
+      "sha256": "29619d605c6c0fc6d38032e95c145f3b6069055952b48444d12effb44b6328b5"
     },
     "single/siri2.conf": {
-      "bytes": 151103,
-      "rules": 4476,
-      "sha256": "767257141dc59f3a88b9c778424b464a242a8368df6fdae2386a251607fc99c4"
+      "bytes": 151354,
+      "rules": 4484,
+      "sha256": "ff7960772691392c60e178ac3d531be2c47f5f63441dab4262bd8e77229f9f27"
     },
     "single/siri3.conf": {
-      "bytes": 151506,
-      "rules": 4487,
-      "sha256": "2263867527710e1a5ff6c0429f353d9b0304eeeb622c69cf238ce775ae9d1553"
+      "bytes": 151757,
+      "rules": 4495,
+      "sha256": "814d57fb8acd35da958efb45dfc299fcd2ff34da64c91623d87699312c698be7"
     },
     "single/telegram.conf": {
-      "bytes": 150709,
-      "rules": 4465,
-      "sha256": "befdd5e10a5ac9b5fd001295a2b80f45bb05fe2c8577fe3e7526a58800683f65"
+      "bytes": 150960,
+      "rules": 4473,
+      "sha256": "961d4ba9f1ee7a0c85eb5c261f63714e8c220995d96e38260b51dca6c7eccfe3"
     },
     "standard.conf": {
-      "bytes": 2543298,
-      "rules": 64915,
-      "sha256": "d581dd3b2047720aebc8a39e0527187df573fdf0fda38ff255630c4f243a77cd"
+      "bytes": 2558876,
+      "rules": 65300,
+      "sha256": "2c028f9043c67f4e7e2d925d4ff85320db14811a81baa7cc09c7e3fe39758478"
     }
   },
   "stats": {
@@ -104,12 +104,16 @@
     "felix_domains": 107611,
     "held_exact": [
       "a0.app.xiaomi.com",
+      "ad.nbxskeji.com",
       "c.evidon.com",
       "c.gj.qq.com",
       "kepler.jd.com",
-      "tagtic.cn"
+      "report.shunchangzhixing.com",
+      "sdk-adx.shanghailingye.cn",
+      "tagtic.cn",
+      "tstatic.66mobi.com"
     ],
-    "lite_exact": 636,
+    "lite_exact": 644,
     "lite_excluded_p0": [
       "an.facebook.com"
     ],
@@ -149,9 +153,9 @@
       "DOMAIN-SUFFIX,tw.weibo.com,PROXY",
       "DOMAIN-SUFFIX,us.weibo.com,PROXY"
     ],
-    "standard_exact": 524,
+    "standard_exact": 527,
     "standard_net": 108,
-    "standard_suffix": 60329,
+    "standard_suffix": 60711,
     "vetoed": [
       "doudou.com",
       "mcbaas.work",
