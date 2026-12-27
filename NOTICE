@@ -1,7 +1,10 @@
 Shadowrocket-ADBlock-Rules-AI | V2 | 2026-12-26
 Project https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI
 V1 configs/ are mirrored from the v1 branch. See its RULES_SOURCES.md.
-The build tools are MIT licensed. See LICENSE at the repository root.
+Project-owned build tools and documentation are offered under MITNC-1.1
+(MIT + No Capture, source-available). See LICENSE at the repository root.
+The new terms do not change grants for earlier MIT releases or supersede
+the separate terms for third-party material and ad configurations below.
 Service lists derive from the project's P0 lists at revision
 938364f28a6efa1354c8e5dd27cbb4b695e156da. See the service provenance at
 https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/blob/938364f28a6efa1354c8e5dd27cbb4b695e156da/RULES_SOURCES.md

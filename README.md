@@ -184,3 +184,7 @@ V2 构建会同步推送到 `v2` 兼容分支，[V1 构建](https://github.com/b
 - **Siri / Apple Intelligence 参考**：[ma-wenqian/ai-proxy-rules](https://github.com/ma-wenqian/ai-proxy-rules)、[iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules)、[LingJingMaster/Shadowrocket-Rules](https://github.com/LingJingMaster/Shadowrocket-Rules)、[Accademia/Additional_Rule_For_Clash](https://github.com/Accademia/Additional_Rule_For_Clash)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)、[Hawaiine/mihomo-rules](https://github.com/Hawaiine/mihomo-rules)、[BrownieCoder/SiriAI-RouteKit](https://github.com/BrownieCoder/SiriAI-RouteKit)
 
 更多专项文档、社区帖子与实测出处见 [RULES_SOURCES.md](RULES_SOURCES.md)；完整上游提交、SHA-256 与许可信息见 [manifest.json](manifest.json)、[NOTICE](NOTICE) 与 [LICENSE](LICENSE)。
+
+## 许可
+
+本项目自有构建代码和文档采用 [MITNC-1.1](LICENSE)（[MIT + No Capture](https://github.com/the-shop/mitnc/tree/v1.1)，源码可用许可）。此前已按 MIT 发布的版本沿用原授权。第三方素材、规则及含广告数据的配置适用各自条款，详见 [NOTICE](NOTICE) 和 [licenses](licenses/)。
