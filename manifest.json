@@ -21,14 +21,14 @@
     "johnshall": {
       "path": "sr_ad_only.conf",
       "repo": "Johnshall/Shadowrocket-ADBlock-Rules-Forever",
-      "revision": "216e663f478537c6598a9c232594998089c120f5",
-      "sha256": "f1a74cdcfc39086cfa1fa942b0a0ee62320cec08e1a2bafa3b2c9023fabe7ecc"
+      "revision": "b6b55db214bbb53b96c9653a82c956a716e463f4",
+      "sha256": "afc2a4d3b281e56a24f2e02a60347d812077f92da582f940676e337a53f4277b"
     },
     "v2fly": {
       "path": "data/",
       "repo": "v2fly/domain-list-community",
-      "revision": "2c22408bf551d648cad456c14499ca7a508e8952",
-      "sha256": "0c0ce927883005d03832c54edba7fdf1d4376b3fcf0578d69d4891bd200dceaf"
+      "revision": "a7c1bf078fcf19d9853a74b913b1be8acbf2b9e6",
+      "sha256": "f63e54c6dda4c0393850d1d2e4b6ebf289ef9005f3dda26fe2ead50628ad5e25"
     }
   },
   "outputs": {
@@ -63,9 +63,9 @@
       "sha256": "961d4ba9f1ee7a0c85eb5c261f63714e8c220995d96e38260b51dca6c7eccfe3"
     },
     "standard.conf": {
-      "bytes": 2558876,
-      "rules": 65300,
-      "sha256": "2c028f9043c67f4e7e2d925d4ff85320db14811a81baa7cc09c7e3fe39758478"
+      "bytes": 2574687,
+      "rules": 65691,
+      "sha256": "0370fec411c35325a8bc55b87b0d355c0096843de471e7ae67749ed0554fd027"
     }
   },
   "stats": {
@@ -155,7 +155,7 @@
     ],
     "standard_exact": 527,
     "standard_net": 108,
-    "standard_suffix": 60711,
+    "standard_suffix": 61102,
     "vetoed": [
       "doudou.com",
       "mcbaas.work",
