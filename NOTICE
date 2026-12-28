@@ -1,13 +1,10 @@
-Shadowrocket-ADBlock-Rules-AI | V2 | 2026-12-26
-Project https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI
-V1 configs/ are mirrored from the v1 branch. See its RULES_SOURCES.md.
-Project-owned build tools and documentation are offered under MITNC-1.1
-(MIT + No Capture, source-available). See LICENSE at the repository root.
-The new terms do not change grants for earlier MIT releases or supersede
-the separate terms for third-party material and ad configurations below.
-Service lists derive from the project's P0 lists at revision
-938364f28a6efa1354c8e5dd27cbb4b695e156da. See the service provenance at
-https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/blob/938364f28a6efa1354c8e5dd27cbb4b695e156da/RULES_SOURCES.md
+Shadowrocket-ADBlock-Rules-AI
+https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI
+
+Project-owned build tools and documentation are licensed under MITNC-1.1 (see LICENSE).
+Third-party rule data and ad-containing configurations remain subject to their
+respective licenses below. V1 configs/ are mirrored from the v1 branch; service
+references are listed in RULES_SOURCES.md.
 
 Source repositories, exact revisions, paths and digests appear in manifest.json.
 The v2fly digest covers the sorted data file names and their SHA-256 hashes.
@@ -41,7 +38,6 @@ for the one-way compatibility of BY-SA 4.0 with GPLv3.
 
 The repository contains the build scripts, policies, service lists and notices.
 See README.md for reproduction using the inputs pinned in manifest.json.
-The service references are documented in RULES_SOURCES.md.
 Legacy routing.conf remains frozen on the v2 branch. Its original source,
 licenses and build inputs are available at the following revision.
 https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/938364f28a6efa1354c8e5dd27cbb4b695e156da/v2
