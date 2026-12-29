@@ -3,14 +3,14 @@
     "anti": {
       "path": "anti-ad-surge.txt",
       "repo": "privacy-protection-tools/anti-AD",
-      "revision": "87ecaab199af369ead068829dae9f2e950e86365",
-      "sha256": "49dc503e3aad7570e71a3d5d530f0d4a50024d40c64d6b8add98ef805abd1328"
+      "revision": "035a8c1756a96248cfe7ea664260891299fe802e",
+      "sha256": "3f748cd5d5369b71935c511d0f2f083fa3600c0768d3363f5112367b908e277b"
     },
     "awa": {
       "path": "Filters/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list",
       "repo": "TG-Twilight/AWAvenue-Ads-Rule",
-      "revision": "affa8a51bdbddd5e5a33083bc50e4425461ff851",
-      "sha256": "44c9ca947f1f683c8b1094cbe0362bec789e88f899961487a1a358fc55b9aa9c"
+      "revision": "cc846df896d0760d5a4fa47579f6166cf03a3076",
+      "sha256": "af05cb3779e865deceb7abf2a0cb28e5e2b080f48e65142042d3a44cad297434"
     },
     "felix": {
       "path": "accelerated-domains.china.conf",
@@ -21,51 +21,51 @@
     "johnshall": {
       "path": "sr_ad_only.conf",
       "repo": "Johnshall/Shadowrocket-ADBlock-Rules-Forever",
-      "revision": "b6b55db214bbb53b96c9653a82c956a716e463f4",
-      "sha256": "afc2a4d3b281e56a24f2e02a60347d812077f92da582f940676e337a53f4277b"
+      "revision": "9d431f533f45111c129fc5e8a061ca7a3514045c",
+      "sha256": "4e9268b531d6cf734921b376799660f7828072f7052185e646a00ad91f438d5c"
     },
     "v2fly": {
       "path": "data/",
       "repo": "v2fly/domain-list-community",
-      "revision": "a7c1bf078fcf19d9853a74b913b1be8acbf2b9e6",
-      "sha256": "f63e54c6dda4c0393850d1d2e4b6ebf289ef9005f3dda26fe2ead50628ad5e25"
+      "revision": "4cd51a28285acfbbc095d6e1d92dd625b9e365f0",
+      "sha256": "b8d385b4c4dbee15a68bf3dc4179fdcd865173ef2afa2b93fbbb3333778b22b1"
     }
   },
   "outputs": {
     "lite.conf": {
-      "bytes": 155415,
-      "rules": 4598,
-      "sha256": "39e1bd45f1c2fcb695c4861d6154f94b7f67477a7de829edeb47baf6778e48f1"
+      "bytes": 156050,
+      "rules": 4615,
+      "sha256": "9f726a66133bac9df4f4c6985a55ed77d62723f38a2b605c3975f657f802652e"
     },
     "single/claude.conf": {
-      "bytes": 152668,
-      "rules": 4523,
-      "sha256": "02395215c090d5846cb85afb916465efaf2d88838e4255406cbb968b584b7fa5"
+      "bytes": 153303,
+      "rules": 4540,
+      "sha256": "8cead5a9cc7f28d0c81bcfec375751d8d48d8fa7a3d16a59ba4bceae2a544d53"
     },
     "single/muse.conf": {
-      "bytes": 151679,
-      "rules": 4496,
-      "sha256": "29619d605c6c0fc6d38032e95c145f3b6069055952b48444d12effb44b6328b5"
+      "bytes": 152314,
+      "rules": 4513,
+      "sha256": "9b0d19c15e23578119f63b7a34c0c02442cc1b4c33893aae6b0985ccba37aa06"
     },
     "single/siri2.conf": {
-      "bytes": 151354,
-      "rules": 4484,
-      "sha256": "ff7960772691392c60e178ac3d531be2c47f5f63441dab4262bd8e77229f9f27"
+      "bytes": 151989,
+      "rules": 4501,
+      "sha256": "ff02fc23f5316dc3769cad0124639fcae815ed1734758b01b59044668ebb1c53"
     },
     "single/siri3.conf": {
-      "bytes": 151757,
-      "rules": 4495,
-      "sha256": "814d57fb8acd35da958efb45dfc299fcd2ff34da64c91623d87699312c698be7"
+      "bytes": 152392,
+      "rules": 4512,
+      "sha256": "ec17412ce22102a628dd3fd90a07c0dbe7667c007b6fbcf6fbc39590184e9960"
     },
     "single/telegram.conf": {
-      "bytes": 150960,
-      "rules": 4473,
-      "sha256": "961d4ba9f1ee7a0c85eb5c261f63714e8c220995d96e38260b51dca6c7eccfe3"
+      "bytes": 151595,
+      "rules": 4490,
+      "sha256": "453ecbfe0d01db5a67fd8e91d3964c11a60c2dc534fb233f744e439ce5e22b52"
     },
     "standard.conf": {
-      "bytes": 2574687,
-      "rules": 65691,
-      "sha256": "0370fec411c35325a8bc55b87b0d355c0096843de471e7ae67749ed0554fd027"
+      "bytes": 2591282,
+      "rules": 66102,
+      "sha256": "78e766a2c2cbba470a8a677f8a93df77119bf8eb57b8e5bed5c2d9f01c7bb54c"
     }
   },
   "stats": {
@@ -104,16 +104,13 @@
     "felix_domains": 107611,
     "held_exact": [
       "a0.app.xiaomi.com",
-      "ad.nbxskeji.com",
       "c.evidon.com",
       "c.gj.qq.com",
       "kepler.jd.com",
-      "report.shunchangzhixing.com",
-      "sdk-adx.shanghailingye.cn",
-      "tagtic.cn",
-      "tstatic.66mobi.com"
+      "sugar.zhihu.com",
+      "tagtic.cn"
     ],
-    "lite_exact": 644,
+    "lite_exact": 661,
     "lite_excluded_p0": [
       "an.facebook.com"
     ],
@@ -153,9 +150,9 @@
       "DOMAIN-SUFFIX,tw.weibo.com,PROXY",
       "DOMAIN-SUFFIX,us.weibo.com,PROXY"
     ],
-    "standard_exact": 527,
+    "standard_exact": 541,
     "standard_net": 108,
-    "standard_suffix": 61102,
+    "standard_suffix": 61499,
     "vetoed": [
       "doudou.com",
       "mcbaas.work",
