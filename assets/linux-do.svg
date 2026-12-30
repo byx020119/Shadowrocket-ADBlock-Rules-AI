@@ -1,0 +1,11 @@
+<!-- LINUX DO logo by Neo: https://linux.do/t/topic/273378 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 120 120">
+  <defs>
+    <clipPath id="disc"><circle cx="60" cy="60" r="47"/></clipPath>
+  </defs>
+  <circle cx="60" cy="60" r="50" fill="#f0f0f0"/>
+  <g clip-path="url(#disc)">
+    <path fill="#1c1c1e" d="M10 10h100v30H10z"/>
+    <path fill="#ffb003" d="M10 80h100v30H10z"/>
+  </g>
+</svg>
