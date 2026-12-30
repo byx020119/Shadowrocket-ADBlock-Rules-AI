@@ -61,9 +61,9 @@
 | :--- | ---: | ---: |
 | 专项优先代理 | <!--count:standard.p0-->135 | <!--count:lite.p0-->135 |
 | 国内业务直连 | <!--count:standard.cn-->3,755 | <!--count:lite.cn-->3,755 |
-| 广告拦截 | <!--count:standard.ads-->62,148 | <!--count:lite.ads-->661 |
+| 广告拦截 | <!--count:standard.ads-->62,552 | <!--count:lite.ads-->661 |
 | 本地、海外例外与兜底 | <!--count:standard.other-->64 | <!--count:lite.other-->64 |
-| **总计** | **<!--count:standard.total-->66,102** | **<!--count:lite.total-->4,615** |
+| **总计** | **<!--count:standard.total-->66,506** | **<!--count:lite.total-->4,615** |
 
 > **开启自动更新**：导入远程配置后，在 Shadowrocket「设置 → 自动更新 → 配置」中打开自动后台更新（间隔选 1 天），并保持系统「后台 App 刷新」开启即可自动同步新版。原有 V2 订阅可直接刷新原地址，V1 用户可继续使用 [v1 分支](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/v1)。
 
