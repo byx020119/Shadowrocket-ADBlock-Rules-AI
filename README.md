@@ -192,6 +192,8 @@ V2 构建会同步推送到 `v2` 兼容分支，[V1 构建](https://github.com/b
 
 更多专项文档、社区帖子与实测出处见 [RULES_SOURCES.md](RULES_SOURCES.md)；构建版本与文件哈希见 [manifest.json](manifest.json)。
 
+友情链接 · [LINUX DO](https://linux.do/)
+
 ## 许可
 
 本项目自有代码与文档采用 [MITNC-1.1](LICENSE)（[MIT + No Capture](https://github.com/the-shop/mitnc/tree/v1.1)）。
