@@ -33,39 +33,39 @@
   },
   "outputs": {
     "lite.conf": {
-      "bytes": 156050,
-      "rules": 4615,
-      "sha256": "9f726a66133bac9df4f4c6985a55ed77d62723f38a2b605c3975f657f802652e"
+      "bytes": 156697,
+      "rules": 4634,
+      "sha256": "35f44f9cee136bf09f1fc22a8078d56ae769a08b6fe1411ef6daea64437c4bf9"
     },
     "single/claude.conf": {
-      "bytes": 153303,
-      "rules": 4540,
-      "sha256": "8cead5a9cc7f28d0c81bcfec375751d8d48d8fa7a3d16a59ba4bceae2a544d53"
+      "bytes": 153950,
+      "rules": 4559,
+      "sha256": "26afdb7cacf41189d7ea2f927cdb17354433c66251d577336daf7b23b4c208d2"
     },
     "single/muse.conf": {
-      "bytes": 152314,
-      "rules": 4513,
-      "sha256": "9b0d19c15e23578119f63b7a34c0c02442cc1b4c33893aae6b0985ccba37aa06"
+      "bytes": 153015,
+      "rules": 4534,
+      "sha256": "22627c73612794427056cfb39d04d97219a144cd3a2db75e29901c9f641a2cd7"
     },
     "single/siri2.conf": {
-      "bytes": 151989,
-      "rules": 4501,
-      "sha256": "ff02fc23f5316dc3769cad0124639fcae815ed1734758b01b59044668ebb1c53"
+      "bytes": 152690,
+      "rules": 4522,
+      "sha256": "400d7504e290862b02d8701d868d84eb6be7389b5ceda0463d6ddd0c3ae2a09e"
     },
     "single/siri3.conf": {
-      "bytes": 152392,
-      "rules": 4512,
-      "sha256": "ec17412ce22102a628dd3fd90a07c0dbe7667c007b6fbcf6fbc39590184e9960"
+      "bytes": 153093,
+      "rules": 4533,
+      "sha256": "cbefd031c7cc5760d0561abf3545865e13d6ec90c499fbcdc86afc2c60176787"
     },
     "single/telegram.conf": {
-      "bytes": 151595,
-      "rules": 4490,
-      "sha256": "453ecbfe0d01db5a67fd8e91d3964c11a60c2dc534fb233f744e439ce5e22b52"
+      "bytes": 152296,
+      "rules": 4511,
+      "sha256": "3eeaefa14451dd968f9ef494c1ecfa886bcbd9ed4cf0690a5ba966db8a02e170"
     },
     "standard.conf": {
-      "bytes": 2607583,
-      "rules": 66506,
-      "sha256": "aee8fd2da58ad22b97e271c11b06380a7cdc69176483dc698e1778e28bad4b79"
+      "bytes": 2608230,
+      "rules": 66525,
+      "sha256": "d3c91e5498d62a442c6c375fbf6cec66d95c87fbdcde7340555a548541e3c5f1"
     }
   },
   "stats": {
@@ -115,26 +115,9 @@
       "an.facebook.com"
     ],
     "new_family": 0,
-    "p0": 135,
+    "p0": 133,
     "p0_ad_priority": [
-      "ads.sift.co.uk",
-      "azimuthsifters.cyou",
-      "browser-http-intake.logs.datadoghq.com",
-      "browser-http-intake.logs.datadoghq.eu",
-      "crepysifters.click",
-      "greyscassenaoutsift.cyou",
-      "liangsresift.com",
-      "metrics.icloud.com",
-      "modemsiftinglung.cyou",
-      "paternitypassengersift.com",
-      "resiftrestis.com",
-      "rum-http-intake.logs.datadoghq.com",
-      "rum-http-intake.logs.datadoghq.eu",
-      "sentrydramm.com",
-      "session-replay.browser-intake-datadoghq.com",
-      "siftedcentro.com",
-      "siftingshrouds.click",
-      "siftoctaveuntimed.qpon"
+      "metrics.icloud.com"
     ],
     "primary": 539,
     "regional_added": [

@@ -59,11 +59,11 @@
 
 | 规则构成 | Standard 标准版 | Lite 轻量版 |
 | :--- | ---: | ---: |
-| 专项优先代理 | <!--count:standard.p0-->135 | <!--count:lite.p0-->135 |
+| 专项优先代理 | <!--count:standard.p0-->133 | <!--count:lite.p0-->133 |
 | 国内业务直连 | <!--count:standard.cn-->3,755 | <!--count:lite.cn-->3,755 |
 | 广告拦截 | <!--count:standard.ads-->62,552 | <!--count:lite.ads-->661 |
-| 本地、海外例外与兜底 | <!--count:standard.other-->64 | <!--count:lite.other-->64 |
-| **总计** | **<!--count:standard.total-->66,506** | **<!--count:lite.total-->4,615** |
+| 本地、Apple 服务、海外例外与兜底 | <!--count:standard.other-->85 | <!--count:lite.other-->85 |
+| **总计** | **<!--count:standard.total-->66,525** | **<!--count:lite.total-->4,634** |
 
 > **开启自动更新**：导入远程配置后，在 Shadowrocket「设置 → 自动更新 → 配置」中打开自动后台更新（间隔选 1 天），并保持系统「后台 App 刷新」开启即可自动同步新版。原有 V2 订阅可直接刷新原地址，V1 用户可继续使用 [v1 分支](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/v1)。
 
@@ -75,11 +75,11 @@
 
 | 专项 | 覆盖范围 | 单项完整配置 | 纯规则（`RULE-SET`） |
 | :--- | :--- | :--- | :--- |
-| **Claude / Claude Code** | Anthropic、登录认证、API 与开发工具 | [claude.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/claude.conf)（<!--count:claude.total-->4,540 条） | [claude.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/claude.list)（<!--count:claude.p0-->60 条） |
-| **Meta Muse** | Muse、Meta AI、账号与相关后端 | [muse.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/muse.conf)（<!--count:muse.total-->4,513 条） | [muse.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/muse.list)（<!--count:muse.p0-->33 条） |
-| **二代 Siri** | Apple Intelligence、PCC 与 ChatGPT 扩展 | [siri2.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/siri2.conf)（<!--count:siri2.total-->4,501 条） | [siri2.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/siri2.list)（<!--count:siri2.p0-->21 条） |
-| **三代 Siri** | 包含二代，补充新版 Siri AI 云端接入点 | [siri3.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/siri3.conf)（<!--count:siri3.total-->4,512 条） | [siri3.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/siri3.list)（<!--count:siri3.p0-->32 条） |
-| **Telegram 推送** | Apple 推送服务 APNs 域名与网段 | [telegram.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/telegram.conf)（<!--count:telegram.total-->4,490 条） | [telegram.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/telegram.list)（<!--count:telegram.p0-->10 条） |
+| **Claude / Claude Code** | Anthropic、登录认证、API 与开发工具 | [claude.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/claude.conf)（<!--count:claude.total-->4,559 条） | [claude.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/claude.list)（<!--count:claude.p0-->58 条） |
+| **Meta Muse** | Muse、Meta AI、账号与相关后端 | [muse.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/muse.conf)（<!--count:muse.total-->4,534 条） | [muse.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/muse.list)（<!--count:muse.p0-->33 条） |
+| **二代 Siri** | Apple Intelligence、PCC 与 ChatGPT 扩展 | [siri2.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/siri2.conf)（<!--count:siri2.total-->4,522 条） | [siri2.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/siri2.list)（<!--count:siri2.p0-->21 条） |
+| **三代 Siri** | 包含二代，补充新版 Siri AI 云端接入点 | [siri3.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/siri3.conf)（<!--count:siri3.total-->4,533 条） | [siri3.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/siri3.list)（<!--count:siri3.p0-->32 条） |
+| **Telegram 推送** | Apple 推送服务 APNs 域名与网段 | [telegram.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/telegram.conf)（<!--count:telegram.total-->4,511 条） | [telegram.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/telegram.list)（<!--count:telegram.p0-->10 条） |
 
 <details>
 <summary>展开单项配置二维码</summary>
@@ -138,6 +138,7 @@ V1 是在 Johnshall `top500` 白名单去广告配置上直接叠加专项规则
 - **双层 DoH 分流**：命中直连白名单的国内域名走阿里和腾讯 DoH；其余域名默认走 Cloudflare、备用走 Google 经代理查询，避免海外 AI 服务的相关域名走本地 DNS 解析（完整配置见 [policy/base.conf.in](policy/base.conf.in)）。
 - **专项最高优先级**：五项专项规则排在广告和国内规则之前，不会受上游广告列表或国内白名单变动影响。
 - **克制的国内白名单**：由 [policy/cn.toml](policy/cn.toml) 控制准入，新增后缀须同时通过 `felixonmars` 与 `v2fly` 双源核验。对于正常业务与广告共用父域的站点（如虎扑等），只收录精确根域名，不连带放行广告子域。
+- **Apple 服务**：[系统更新](https://support.apple.com/zh-cn/101555)的目录和下载主机、商店静态资源走直连。国内 iCloud 的 `.cn` 域名直连，共用的 `icloud-content.com` 按目标 IP 分流，境内直连、境外走代理。规则无法识别 Apple 账户地区。Siri、专用代理和推送继续按所选专项处理。
 - **Telegram 推送与 Apple Watch**：导入配置后即可正常接收锁屏通知，**无需**开启 Shadowrocket 的「包括所有网络」和「包括 APNs」——开启「包括所有网络」容易引起 Apple Watch 断网，保持关闭即可。
 - **节点建议**：Claude、Meta Muse、Apple Intelligence 对出口 IP 质量比较敏感，建议搭配稳定的美国或新加坡原生 / 家宽节点使用。
 

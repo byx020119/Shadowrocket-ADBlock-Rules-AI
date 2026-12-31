@@ -117,7 +117,8 @@ Apple Intelligence + ChatGPT 扩展 / Private Cloud Compute 相关域名。
 **覆盖范围**
 - 核心与衍生域名包括 `anthropic.com`、`claude.ai`、`claude.com`、`claudeusercontent.com`、`clau.de`、`claudemcpclient.com`、`claudemcpcontent.com`、`claude.app`、`claude.dev`、`ant.dev` 等
 - Claude Code 相关接入点包括 `api.anthropic.com`、`platform.claude.com`、`mcp-proxy.anthropic.com`、`downloads.claude.ai`、`bridge.claudeusercontent.com`、`code.claude.com`
-- CDN、认证、监控遥测与推送涉及 Cloudflare / Bunny CDN、Auth0、Ghost、Datadog、Sentry、Statsig、Sift、Fathom、FCM（`fcmtoken.googleapis.com`）等
+- 监控和风控按域名匹配，包括 Datadog US5、`sentry.io`、`siftscience.com` 和 `sift.com`。避免含有相同字串的无关广告域名优先走 Claude 规则。
+- CDN、认证与推送还涉及 Cloudflare / Bunny CDN、Auth0、Ghost、Statsig、Fathom、FCM（`fcmtoken.googleapis.com`）等
 - 客服、支付与身份验证涉及 Intercom、Stripe、hCaptcha、Cloudflare Turnstile（`challenges.cloudflare.com`）、Persona（`withpersona.com`、`frompersona.com`）、Google Maps（`maps.googleapis.com`，用于 KYC 地址与位置核验）、Yoti（`yoti.com`）
 - IP 与 ASN 兜底覆盖 IPv4 段（`34.8.0.0/16`、`160.79.104.0/21`、`153.61.208.0/20`、`153.61.224.0/22`）、Anthropic IPv6 段（`2607:6bc0::/32`）以及 `AS399358`（均带 `no-resolve`，合并进完整 `.conf` 时由脚本自动补齐 `PROXY` 策略）
 

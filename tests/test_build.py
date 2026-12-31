@@ -71,9 +71,9 @@ class Profiles(unittest.TestCase):
 
     def test_every_p0_rule_before_both_ads(self):
         rules = b.service_rules()
-        self.assertEqual(len(rules), 135)
+        self.assertEqual(len(rules), 133)
         for s in self.cfg.values():
-            self.assertEqual(b.rows(s.split("[Rule]")[1])[12:147], rules)
+            self.assertEqual(b.rows(s.split("[Rule]")[1])[12 : 12 + len(rules)], rules)
             # Exercise actual first matches. Anything after P0 must not win, even with CN addressing.
             prefix = s.split("# Advertising")[0]
             for rule in rules:
@@ -165,6 +165,41 @@ class Profiles(unittest.TestCase):
                 self.assertEqual(match(s, "googleads.g.doubleclick.net"), "REJECT")
                 self.assertEqual(match(s, "v.douyinvod.com"), "DIRECT")
                 self.assertEqual(match(s, "unknown.example"), "PROXY")
+
+    def test_updates_and_content_use_domain_rules_before_geoip(self):
+        for key in b.CONFIGS:
+            s = (FOLDER / key).read_text()
+            for host in (
+                "updates.cdn-apple.com", "updates-http.cdn-apple.com", "mesu.apple.com",
+                "appldnld.apple.com", "gdmf.apple.com", "swcdn.apple.com",
+                "updates.g.aaplimg.com", "is1-ssl.mzstatic.com",
+                "p01.icloud.com.cn", "p01.icloud-content.com.cn",
+            ):
+                self.assertEqual(match(s, host, cn=False), "DIRECT", (key, host))
+            # Shared iCloud content hosts must reach GEOIP, independent of account region.
+            self.assertEqual(match(s, "cvws.icloud-content.com", cn=True), "DIRECT")
+            self.assertEqual(match(s, "cvws.icloud-content.com", cn=False), "PROXY")
+            for host in ("appleid.cdn-apple.com", "unlisted.aaplimg.com",
+                         "unlisted.apple.com", "unlisted.icloud.com"):
+                self.assertEqual(match(s, host, cn=False), "PROXY", (key, host))
+
+    def test_p0_exceptions_are_narrow(self):
+        for text in self.cfg.values():
+            for host in (
+                "mask.icloud.com", "mask-h2.icloud.com", "mask-api.icloud.com",
+                "gateway.icloud.com", "metrics.icloud.com", "gspe1-ssl.ls.apple.com",
+                "chatgpt.com", "api.openai.com", "http-intake.logs.us5.datadoghq.com",
+                "o1158394.ingest.us.sentry.io", "cdn.sift.com", "cdn.siftscience.com",
+            ):
+                self.assertEqual(match(text, host, cn=True), "PROXY", host)
+        self.assertLessEqual(set(self.lock["stats"]["p0_ad_priority"]), {"metrics.icloud.com"})
+        # Exercise collisions even when the current upstream drops a particular ad.
+        prefix = self.cfg["standard"].split("# Advertising")[0]
+        for host in ("siftedcentro.com", "sentrydramm.com",
+                     "browser-http-intake.logs.datadoghq.com", "metrics.mzstatic.com",
+                     "adx.hupu.com", "tad.suning.com"):
+            fixture = prefix + f"DOMAIN-SUFFIX,{host},REJECT\nFINAL,PROXY\n"
+            self.assertEqual(match(fixture, host, cn=True), "REJECT", host)
 
     def test_cn_expansion_boundaries(self):
         for s in self.cfg.values():
@@ -414,7 +449,7 @@ class Updates(unittest.TestCase):
             "push.apple.com",
             "apple.com",
             "siri.apple.com",
-            "sentry-probe.example",
+            "apple-intelligence-probe.example",
             "apple-relay.example",
         ):
             with self.subTest(domain=h), self.assertRaisesRegex(ValueError, "P0"):

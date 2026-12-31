@@ -13,7 +13,7 @@ SERVICES = ("siri2", "siri3", "muse", "telegram", "claude")
 PROFILES = NAMES + tuple("single/" + name for name in SERVICES)
 CONFIGS = tuple(name + ".conf" for name in PROFILES)
 FILES = CONFIGS + ("manifest.json",)
-P0 = "9797a5a2c14bc41ea8295e5740b826cdf7e7a83c3140f529e29f6c44590314de"
+P0 = "81c81c1d76a1f6854fc7c26b49a39796ec06429cd8fa42c6b9834c6876d190d6"
 FAMILIES = re.compile(
     r"(?:api|app|img|image|pic|video|vod|static|live|media|music|file|res|cache|assets)\.(?:com|net|org)"
 )
@@ -53,7 +53,7 @@ def service_rules(service="all"):
     check(digest(data) == P0, "P0 changed, explicit review required")
     parts = [rows((path / (n + ".list")).read_text()) for n in SERVICES]
     check(
-        [len(p) for p in parts] == [21, 32, 33, 10, 60]
+        [len(p) for p in parts] == [21, 32, 33, 10, 58]
         and set(parts[0]) <= set(parts[1]),
         "service inheritance",
     )

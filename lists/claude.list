@@ -47,9 +47,7 @@ DOMAIN-SUFFIX,us.sentry.io
 DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,statsigapi.net
 DOMAIN-SUFFIX,siftscience.com
-DOMAIN-KEYWORD,datadog
-DOMAIN-KEYWORD,sentry
-DOMAIN-KEYWORD,sift
+DOMAIN-SUFFIX,sift.com
 
 # 客服、支付、验证相关
 DOMAIN-SUFFIX,intercom.io
