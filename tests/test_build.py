@@ -581,7 +581,8 @@ class Updates(unittest.TestCase):
 class Migration(unittest.TestCase):
     def test_subscription_links_and_legacy_paths(self):
         doc = (b.ROOT / "README.md").read_text()
-        base = "https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/"
+        base = "https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/beta/"
+        self.assertNotIn(base.replace("/beta/", "/main/"), doc)
         for name in b.CONFIGS:
             self.assertIn(base + name, doc)
             self.assertTrue(
